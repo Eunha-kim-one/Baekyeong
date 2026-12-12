@@ -1,0 +1,539 @@
+/* =================================
+   세계관 전용 : 고서와 금빛 삽화
+   다른 페이지의 detail.css는 변경하지 않음
+================================= */
+.artbook-body {
+    --art-gold: #b69a70;
+    --art-ivory: #eee5d5;
+    --art-panel: rgba(9, 14, 21, 0.79);
+    overflow-x: clip;
+}
+
+/* 기존 메인 이미지 대신 글씨 없는 산수화 사용 */
+.artbook-body.detail-page::before {
+    background-image: linear-gradient(120deg, rgba(9, 16, 26, .26), rgba(9, 16, 26, .42)),
+        url('../assets/images/decor/gold-landscape.webp');
+    background-position: center;
+    background-size: cover;
+}
+
+/* 배경(-1) → 삽화(0) → 본문(1) → 헤더/목차 */
+.artbook-body .artbook-decor {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+    user-select: none;
+}
+
+.artbook-body .artbook-page {
+    position: relative;
+    z-index: 1;
+    max-width: 1480px;
+    padding: 36px 36px 110px;
+    grid-template-columns: minmax(155px, 180px) minmax(0, 1fr) minmax(155px, 180px);
+    column-gap: 24px;
+}
+
+.artbook-page .page-heading,
+.artbook-page .content,
+.artbook-page .back-to-top {
+    grid-column: 2;
+}
+
+.artbook-page .page-heading {
+    margin-bottom: 30px;
+}
+
+/* 얇은 고금색 선과 깊은 먹색. 원문은 언제나 표시 */
+.artbook-body .artbook-page .content {
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: clamp(32px, 4.1vw, 64px);
+    background: var(--art-panel);
+    border: 1px solid rgba(182, 154, 112, .38);
+    border-radius: 15px;
+    box-shadow: 0 18px 70px rgba(0, 0, 0, .24);
+    color: var(--art-ivory);
+    font-size: 16px;
+    line-height: 2.05;
+}
+
+/* 소제목의 붓글씨는 재사용. 선과 작은 마름모만 추가 */
+.artbook-page .content-section {
+    padding-bottom: 44px;
+    margin-bottom: 60px;
+    border-bottom: 1px solid rgba(182, 154, 112, .19);
+    scroll-margin-top: 34px;
+}
+
+.artbook-page .content-section:last-child {
+    margin-bottom: 0;
+    padding-bottom: 0;
+    border-bottom: 0;
+}
+
+.artbook-page .content-section h2 {
+    position: relative;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px 14px;
+    padding-bottom: 20px;
+    margin-bottom: 25px;
+    border-bottom: 1px solid transparent;
+    border-image: linear-gradient(90deg, rgba(182,154,112,.62), rgba(182,154,112,.06)) 1;
+}
+
+.artbook-page .content-section h2::after {
+    content: '';
+    position: absolute;
+    bottom: -3px;
+    left: 0;
+    width: 5px;
+    height: 5px;
+    transform: rotate(45deg);
+    background: var(--art-gold);
+}
+
+.artbook-page .chapter-hanja {
+    font-family: var(--font-menu);
+    color: #c19e77;
+    font-size: 27px;
+    font-weight: 400;
+    letter-spacing: 5px;
+}
+
+.artbook-page #guide {
+    padding: 0;
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+}
+
+/* =================================
+   왼쪽 고정 목차 : 읽는 챕터의 점만 강조
+================================= */
+.artbook-page .sub-nav {
+    left: max(28px, calc((100vw - 1408px) / 2));
+    right: auto;
+    width: 180px;
+}
+
+.artbook-page .sub-nav-list {
+    gap: 10px;
+}
+
+.artbook-page :is(.sub-nav-list, .mobile-sub-nav-list) a {
+    font-size: 22px;
+    letter-spacing: -1.5px;
+    text-shadow: 0 1px 6px #070b12, 0 1px 10px #070b12;
+}
+
+/* :has(#hejong)으로 기존 :target 스타일보다 우선하도록 지정 */
+.artbook-page.artbook-ready:has(#hejong) :is(.sub-nav-list, .mobile-sub-nav-list) a {
+    color: #a4a6aa;
+}
+.artbook-page.artbook-ready:has(#hejong) :is(.sub-nav-list, .mobile-sub-nav-list) a::before {
+    background: #757b82;
+    transform: scale(1);
+    box-shadow: none;
+}
+.artbook-page.artbook-ready:has(#hejong) :is(.sub-nav-list, .mobile-sub-nav-list) a:is([aria-current='location'], :hover, :focus-visible) {
+    color: var(--art-ivory);
+}
+.artbook-page.artbook-ready:has(#hejong) :is(.sub-nav-list, .mobile-sub-nav-list) a:is([aria-current='location'], :hover, :focus-visible)::before {
+    background: #f5e4c6;
+    transform: scale(1.35);
+    box-shadow: 0 0 9px rgba(218,184,129,.65);
+}
+
+/* =================================
+   삽화 공통 : 등장, 정착, 퇴장
+================================= */
+.artbook-ornament {
+    --x: -85px;
+    --y: 0px;
+    --flip: 1;
+    --strength: .7;
+    --delay: 0s;
+    position: absolute;
+    height: auto;
+    max-width: none;
+    opacity: 0;
+    transform: translate(var(--x), var(--y)) scaleX(var(--flip));
+    transition: opacity 1.05s ease, transform 1.6s cubic-bezier(.2,.7,.2,1);
+}
+.artbook-ornament.is-visible {
+    opacity: var(--strength);
+    transform: translate(0, 0) scaleX(var(--flip));
+    transition-delay: var(--delay);
+}
+
+/* 혜종 3년 : 세 겹의 금빛 운문 */
+.cloud-left {
+    left: -5vw;
+    top: 12%;
+    width: clamp(230px, 32vw, 550px);
+    --strength: .74;
+}
+.cloud-right {
+    right: -5vw;
+    top: 32%;
+    width: clamp(220px, 30vw, 490px);
+    --x: 90px;
+    --flip: -1;
+    --strength: .65;
+    --delay: .5s;
+}
+.cloud-decree {
+    left: -3vw;
+    bottom: 8%;
+    width: clamp(260px, 42vw, 650px);
+    --strength: .58;
+    --delay: .15s;
+}
+
+/* 홍룡 : 투명 용 삽화가 안착한 뒤 움직이지 않음 */
+.dragon {
+    right: -7vw;
+    top: 4%;
+    width: min(100vw, 1650px);
+    height: 94%;
+    object-fit: contain;
+    object-position: right center;
+    --strength: .94;
+    --delay: .35s;
+    transform: translate(20vw, -4vh) scale(1.08);
+    /* 머리 부근을 기준으로 표시 범위를 넓히는 효과 */
+    clip-path: circle(0% at 72% 28%);
+    transition: opacity 1.1s ease, transform 2.9s cubic-bezier(.16,.7,.18,1), clip-path 2.9s cubic-bezier(.22,.6,.2,1);
+}
+.dragon.is-visible {
+    transform: translate(0, 0) scale(1);
+    clip-path: circle(120% at 72% 28%);
+    transition-delay: var(--delay);
+}
+.dragon:not(.is-visible) {
+    /* 퇴장 시에는 바로 흐려짐 */
+    transition: opacity .9s ease, transform 1.4s ease, clip-path 1.4s ease;
+}
+.cloud-dragon-left {
+    left: -4vw;
+    top: 17%;
+    width: clamp(210px, 30vw, 460px);
+    --strength: .62;
+    --delay: .15s;
+}
+.cloud-dragon-right {
+    right: -5vw;
+    bottom: 9%;
+    width: clamp(230px, 35vw, 590px);
+    --flip: -1;
+    --x: 80px;
+    --strength: .75;
+    --delay: 1.1s;
+}
+
+/* 함길도·평안도 : 금빛 대신 차가운 안개 */
+.border-mist {
+    inset: 26% 0 0;
+    background: radial-gradient(ellipse at 12% 78%, rgba(153,177,198,.30), transparent 55%),
+        radial-gradient(ellipse at 85% 95%, rgba(115,145,173,.29), transparent 60%);
+    --x: 0px;
+    --y: 25px;
+    --strength: 1;
+    --delay: .2s;
+}
+
+/* =================================
+   반응형 : 좁은 PC → 모바일
+================================= */
+@media (min-width: 901px) and (max-width: 1150px) {
+    .artbook-body .artbook-page {
+        grid-template-columns: 145px minmax(0, 1fr);
+        column-gap: 20px;
+        padding-inline: 25px;
+    }
+    .artbook-page .sub-nav { left: 25px; width: 145px; }
+    .artbook-page .sub-nav-list a { font-size: 19px; gap: 9px; }
+    .artbook-body .artbook-page .content { padding: 32px; }
+}
+@media (max-width: 900px) {
+    .artbook-body .artbook-page {
+        display: block;
+        padding: 25px 16px 100px;
+    }
+    .artbook-body.detail-page::before { background-position: 74% center; }
+    .artbook-body .artbook-page .content {
+        padding: 26px 20px;
+        font-size: 15px;
+        line-height: 1.95;
+        text-align: left;
+        --art-panel: rgba(9,14,21,.83);
+    }
+    .artbook-page .content-section { margin-bottom: 40px; padding-bottom: 32px; }
+    .artbook-page .content-section h2 { margin-bottom: 20px; padding-bottom: 15px; }
+    .artbook-page .chapter-hanja { font-size: 21px; }
+    .artbook-page .mobile-sub-nav {
+        background: rgba(9,14,21,.97);
+        border-color: rgba(182,154,112,.45);
+    }
+    .cloud-left { left: -17vw; width: 65vw; top: 15%; --strength: .58; }
+    .cloud-right { right: -18vw; width: 64vw; top: 38%; --strength: .47; }
+    .cloud-decree { left: -18vw; width: 77vw; bottom: 11%; --strength: .48; }
+    /* 용의 머리가 화면 오른쪽 위에 위치하도록 별도 크기/정렬 */
+    .dragon { width: 145vw; height: 78%; right: -16vw; top: 9%; --strength: .85; }
+    .cloud-dragon-left { left: -18vw; width: 65vw; top: 16%; --strength: .52; }
+    .cloud-dragon-right { right: -18vw; width: 78vw; bottom: 11%; --strength: .58; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .artbook-ornament, .artbook-ornament.is-visible {
+        transition: none;
+        transform: scaleX(var(--flip));
+        clip-path: none;
+    }
+}
+
+
+/* =================================
+   함길도와 평안도 : 조선 고지도
+================================= */
+
+.artbook-ornament.border-map {
+
+    position: absolute;
+
+    top: 50%;
+    right: 0;
+
+    width: min(40vw, 520px);
+    height: auto;
+
+    max-height: 86vh;
+
+    --strength: 0.9;
+
+    opacity: 0;
+
+    transform: translate(32px, -50%);
+
+    transition:
+        opacity 1.2s ease,
+        transform 1.6s ease-out;
+
+    pointer-events: none;
+}
+
+
+/* 지도 등장 */
+
+.artbook-ornament.border-map.is-visible {
+
+    opacity: var(--strength);
+
+    transform: translate(0, -50%);
+}
+
+
+/* =================================
+   붓으로 외곽선 그리기
+================================= */
+
+.border-map .map-outline {
+
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+
+    transition: stroke-dashoffset 0s 1.2s;
+}
+
+.border-map.is-visible .map-outline {
+
+    stroke-dashoffset: 0;
+
+    transition: stroke-dashoffset 3s ease-in-out 0.3s;
+}
+
+
+/* =================================
+   지도 내부 색상
+================================= */
+
+.border-map .map-paper {
+
+    fill-opacity: 0;
+
+    transition: fill-opacity 0s 1.2s;
+}
+
+.border-map.is-visible .map-paper {
+
+    fill-opacity: 0.12;
+
+    transition: fill-opacity 1.4s ease 1.8s;
+}
+
+
+/* =================================
+   제주도 그리기
+================================= */
+
+.border-map .map-island {
+
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+
+    transition: stroke-dashoffset 0s 1.2s;
+}
+
+.border-map.is-visible .map-island {
+
+    stroke-dashoffset: 0;
+
+    transition: stroke-dashoffset 0.8s ease 2.6s;
+}
+
+
+/* =================================
+   압록강과 두만강
+================================= */
+
+.border-map .map-rivers path {
+
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+
+    transition: stroke-dashoffset 0s 1.2s;
+}
+
+.border-map.is-visible .map-rivers path {
+
+    stroke-dashoffset: 0;
+
+    transition: stroke-dashoffset 1.3s ease 3s;
+}
+
+
+/* =================================
+   붉은 안료 번짐
+================================= */
+
+.border-map .map-ink {
+
+    opacity: 0;
+
+    transition: opacity 0s 1.2s;
+}
+
+.border-map.is-visible .map-ink {
+
+    opacity: 0.85;
+
+    transition: opacity 1.8s ease 3.5s;
+}
+
+
+/* =================================
+   산맥과 지명
+================================= */
+
+.border-map .map-mountains,
+.border-map .map-labels {
+
+    opacity: 0;
+
+    transition: opacity 0s 1.2s;
+}
+
+.border-map.is-visible .map-mountains {
+
+    opacity: 0.55;
+
+    transition: opacity 1.5s ease 3s;
+}
+
+.border-map.is-visible .map-labels {
+
+    opacity: 1;
+
+    transition: opacity 1.4s ease 4s;
+}
+
+
+/* =================================
+   고지도 타이포그래피
+================================= */
+
+.border-map text {
+
+    font-family: var(--font-menu);
+
+    fill: #e4caa2;
+}
+
+.border-map .map-river-name {
+
+    font-size: 15px;
+}
+
+.border-map .map-region {
+
+    font-size: 23px;
+
+    fill: #f3e4ce;
+}
+
+.border-map .map-country {
+
+    font-size: 30px;
+
+    letter-spacing: 7px;
+
+    opacity: 0.65;
+}
+
+.border-map .map-caption {
+
+    font-size: 16px;
+}
+
+
+/* =================================
+   모바일 지도 배치
+================================= */
+
+@media (max-width: 900px) {
+
+    .artbook-ornament.border-map {
+
+        width: 85vw;
+
+        right: -12vw;
+
+        max-height: 72vh;
+
+        --strength: 0.55;
+    }
+}
+
+
+/* =================================
+   모션 최소화 설정
+================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .artbook-ornament.border-map,
+    .border-map * {
+
+        transition: none !important;
+    }
+
+    .artbook-ornament.border-map {
+
+        transform: translate(0, -50%);
+    }
+}

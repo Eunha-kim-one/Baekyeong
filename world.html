@@ -19,9 +19,220 @@
 
     <!-- 상세페이지 전용 스타일 -->
     <link rel="stylesheet" href="css/detail.css">
+
+
+    <!-- 세계관 전용 금빛 아트북 디자인 -->
+    <link rel="stylesheet" href="css/artbook.css">
+
+
+    <!-- 세계관 2차 디자인 개편 -->
+    <link rel="stylesheet" href="css/world-refine.css">
+
+    <script src="js/artbook.js" defer></script>
 </head>
 
-<body class="detail-page">
+<body class="detail-page artbook-body">
+
+    <!-- 장식 전용 고정 레이어: 본문과 메뉴보다 뒤쪽 -->
+    <div class="artbook-decor" aria-hidden="true">
+        <img class="artbook-ornament cloud-left" data-scene="hejong"
+             src="assets/images/decor/cloud-gold.png" alt="">
+        <img class="artbook-ornament cloud-right" data-scene="hejong"
+             src="assets/images/decor/cloud-gold.png" alt="">
+        <img class="artbook-ornament cloud-decree" data-scene="decree"
+             src="assets/images/decor/cloud-gold.png" alt="">
+        <img class="artbook-ornament dragon" data-scene="hongryong"
+             src="assets/images/decor/hongryong-dragon.webp" alt="">
+        <img class="artbook-ornament cloud-dragon-left" data-scene="hongryong"
+             src="assets/images/decor/cloud-gold.png" alt="">
+        <img class="artbook-ornament cloud-dragon-right" data-scene="hongryong"
+             src="assets/images/decor/cloud-gold.png" alt="">
+        <div class="artbook-ornament border-mist" data-scene="border"></div>
+
+
+        <!-- =================================
+            함길도와 평안도 : 조선 고지도
+        ================================= -->
+
+        <svg class="artbook-ornament border-map"
+            data-scene="border"
+            viewBox="0 0 440 640"
+            xmlns="http://www.w3.org/2000/svg"
+            aria-hidden="true">
+
+            <defs>
+
+                <!-- 한반도 윤곽 좌표 -->
+                <path id="joseon-shape"
+                    pathLength="1"
+                    d="M67 208 L103 172 L151 142
+                        L181 103 L202 120 L240 122
+                        L233 93 L301 69 L319 37
+                        L347 70 L353 80 L337 77
+                        L318 96 L304 115 L306 155
+                        L283 167 L259 194 L230 203
+                        L210 218 L209 242 L204 248
+                        L221 258 L246 282 L284 348
+                        L295 384 L296 449 L279 480
+                        L239 491 L204 514 L164 519
+                        L159 488 L168 446 L148 388
+                        L181 378 L151 330 L129 320
+                        L124 330 L111 335 L110 324
+                        L98 319 L86 310 L98 286
+                        L109 279 L105 269 L116 239
+                        L113 230 L87 223 Z"/>
+
+                <!-- 지도 밖으로 안료가 번지지 않도록 제한 -->
+                <clipPath id="joseon-clip">
+                    <use href="#joseon-shape"/>
+                </clipPath>
+
+                <!-- 적갈색 안료 번짐 -->
+                <radialGradient id="border-ink">
+                    <stop offset="0%"
+                        stop-color="#a86455"
+                        stop-opacity="0.85"/>
+
+                    <stop offset="100%"
+                        stop-color="#a86455"
+                        stop-opacity="0"/>
+                </radialGradient>
+
+                <!-- 고지도 산맥 문양 -->
+                <path id="map-mountain"
+                    d="M-14 9 Q-7 3 0 -11 Q7 3 14 9
+                        M-7 9 L0 -1 L7 9"
+                    fill="none"
+                    stroke="#c8ad83"
+                    stroke-width="1.2"/>
+
+            </defs>
+
+
+            <!-- 지도 내부의 옅은 색상 -->
+
+            <use href="#joseon-shape"
+                class="map-paper"
+                fill="#b69a70"
+                stroke="none"/>
+
+
+            <!-- 붓으로 그려지는 한반도 외곽선 -->
+
+            <use href="#joseon-shape"
+                class="map-outline"
+                fill="none"
+                stroke="#c8ad83"
+                stroke-width="2.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"/>
+
+
+            <!-- 제주도 -->
+
+            <path class="map-island"
+                pathLength="1"
+                d="M143 574 Q158 564 184 568
+                    Q202 576 185 583
+                    Q161 589 143 574 Z"
+                fill="none"
+                stroke="#c8ad83"
+                stroke-width="1.6"/>
+
+
+            <!-- 북방 두 지역에 번지는 붉은 안료 -->
+
+            <g class="map-ink"
+            clip-path="url(#joseon-clip)">
+
+                <!-- 평안도 -->
+                <ellipse cx="143" cy="199"
+                        rx="78" ry="102"
+                        fill="url(#border-ink)"/>
+
+                <!-- 함길도 -->
+                <ellipse cx="275" cy="132"
+                        rx="70" ry="95"
+                        fill="url(#border-ink)"/>
+
+            </g>
+
+
+            <!-- 압록강 및 두만강 강조 -->
+
+            <g class="map-rivers"
+            fill="none"
+            stroke="#dfc49b"
+            stroke-width="3"
+            stroke-linecap="round"
+            stroke-linejoin="round">
+
+                <!-- 압록강 -->
+                <path pathLength="1"
+                    d="M67 208 L103 172
+                        L151 142 L181 103
+                        L202 120 L240 122"/>
+
+                <!-- 두만강 -->
+                <path pathLength="1"
+                    d="M233 93 L301 69
+                        L319 37 L347 70 L353 80"/>
+
+            </g>
+
+
+            <!-- 고지도풍 산맥 표현 -->
+
+            <g class="map-mountains">
+
+                <use href="#map-mountain" x="188" y="270"/>
+                <use href="#map-mountain" x="210" y="305"/>
+                <use href="#map-mountain" x="225" y="344"/>
+                <use href="#map-mountain" x="224" y="398"/>
+                <use href="#map-mountain" x="242" y="430"/>
+                <use href="#map-mountain" x="192" y="463"/>
+                <use href="#map-mountain" x="165" y="355"/>
+                <use href="#map-mountain" x="247" y="207"/>
+                <use href="#map-mountain" x="204" y="159"/>
+
+            </g>
+
+
+            <!-- 지명 및 조사 지역 표시 -->
+
+            <g class="map-labels">
+
+                <text x="54" y="125"
+                    class="map-river-name">鴨綠江</text>
+
+                <text x="307" y="20"
+                    class="map-river-name">豆滿江</text>
+
+                <circle cx="143" cy="199" r="4"
+                        fill="#eed8b3"/>
+
+                <circle cx="275" cy="132" r="4"
+                        fill="#eed8b3"/>
+
+                <text x="109" y="224"
+                    class="map-region">平安道</text>
+
+                <text x="253" y="158"
+                    class="map-region">咸吉道</text>
+
+                <text x="203" y="329"
+                    text-anchor="middle"
+                    class="map-country">朝鮮</text>
+
+                <text x="410" y="608"
+                    text-anchor="end"
+                    class="map-caption">朝鮮疆域圖</text>
+
+            </g>
+
+        </svg>
+
+    </div>
 
     <!-- 상단 헤더 영역 -->
     <header class="header">
@@ -137,7 +348,7 @@
 
 
     <!-- 세계관 메인 콘텐츠 영역 -->
-    <main class="detail-main world-page">
+    <main class="detail-main world-page artbook-page">
 
         <!-- 세계관 페이지 타이틀 -->
         <div class="page-heading">
@@ -221,7 +432,7 @@
 
                 <p>
                     이에 임금이 겸사복장을 은밀히 불러 이르기를
-                    “ 국경에 기이한 일이 있으니 신뢰할 수 있는 홍룡 사람 몇을 보내어
+                    “ <span id="royal-decree">국경에 기이한 일이 있으니</span> 신뢰할 수 있는 홍룡 사람 몇을 보내어
                     진상을 조사케 하라” 하였다.
                 </p>
 
@@ -239,6 +450,7 @@
                         class="section-title-img"
                         src="assets/images/world/홍룡_붓글씨_로고.png"
                         alt="홍룡">
+                    <span class="chapter-hanja" aria-hidden="true">紅龍</span>
                 </h2>
 
                 <p>

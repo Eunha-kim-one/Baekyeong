@@ -430,3 +430,85 @@
         text-align: center;
     }
 }
+
+/* =================================
+   GNB 금빛 활성화 장식
+================================= */
+
+body .header .gnb-link::after {
+
+    content: "";
+
+    position: absolute;
+
+    left: 50%;
+    bottom: -22px;
+
+    width: 120%;
+    height: 34px;
+
+    transform: translateX(-50%);
+
+    /* 기존 흰색 실선 제거 */
+    background: transparent
+        url("../assets/images/decor/menu-glow.png")
+        center / contain no-repeat;
+
+    border: none;
+    box-shadow: none;
+
+    /* 기본 상태에서는 장식 숨김 */
+    opacity: 0;
+
+    pointer-events: none;
+
+    transition:
+        opacity 0.5s ease,
+        transform 0.5s ease;
+}
+
+
+/* 마우스오버 및 현재 페이지 */
+
+body .header .gnb-link:hover::after,
+body .header .gnb-link:focus-visible::after,
+body .header .gnb-link[aria-current="page"]::after {
+
+    height: 34px;
+
+    opacity: 1;
+
+    transform: translateX(-50%);
+}
+
+
+/* =================================
+   모바일 금빛 장식
+================================= */
+
+@media (max-width: 767px) {
+
+    body .header .gnb-link::after,
+    body .header .gnb-link:hover::after,
+    body .header .gnb-link:focus-visible::after,
+    body .header .gnb-link[aria-current="page"]::after {
+
+        width: 115%;
+        height: 24px;
+
+        bottom: -15px;
+    }
+}
+
+
+/* =================================
+   모션 최소화
+================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    body .header .gnb-link::after {
+
+        transition: none;
+    }
+}
