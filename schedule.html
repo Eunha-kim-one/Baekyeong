@@ -114,6 +114,29 @@
                     </a>
                 </li>
 
+                <!-- 프로필 양식 메뉴 -->
+                <li class="gnb-item">
+
+                    <a class="gnb-link profile-link"
+                    href="https://docs.google.com/document/d/18rjo3nIFGdfo6lIE2_n95tJF4jNE1oEYJw7J21239YE/edit?usp=sharing"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="프로필 양식 새 탭에서 열기">
+
+                        <img
+                            class="menu-img menu-img-old-kor"
+                            src="assets/images/menu/profile-old-kor.png"
+                            alt=""
+                            aria-hidden="true">
+
+                        <span class="menu-korean" aria-hidden="true">
+                            프로필 양식
+                        </span>
+
+                    </a>
+
+                </li>
+
             </ul>
 
         </nav>
@@ -161,11 +184,175 @@
             </p>
 
 
+            <!-- =============================
+                전체 일정 미니멀 달력
+            ============================= -->
+
+            <div class="calendar-group">
+
+                <!-- 2026년 12월 -->
+                <section class="calendar">
+
+                    <h3 class="calendar-heading">
+                        <span class="calendar-year">2026</span>
+                        <span class="calendar-month">12</span> 月
+                    </h3>
+
+                    <div class="calendar-weekdays">
+                        <span>日</span>
+                        <span>月</span>
+                        <span>火</span>
+                        <span>水</span>
+                        <span>木</span>
+                        <span>金</span>
+                        <span>土</span>
+                    </div>
+
+                    <div class="calendar-days">
+
+                        <!-- 12월 1일은 화요일 -->
+                        <span></span>
+                        <span></span>
+
+                        <span>1</span>
+                        <span>2</span>
+                        <span>3</span>
+                        <span>4</span>
+                        <span>5</span>
+                        <span>6</span>
+                        <span>7</span>
+                        <span>8</span>
+                        <span>9</span>
+                        <span>10</span>
+                        <span>11</span>
+                        <span>12</span>
+                        <span>13</span>
+                        <span>14</span>
+                        <span>15</span>
+                        <span>16</span>
+                        <span>17</span>
+                        <span>18</span>
+                        <span>19</span>
+                        <span>20</span>
+                        <span>21</span>
+                        <span>22</span>
+                        <span>23</span>
+                        <span>24</span>
+                        <span>25</span>
+                        <span>26</span>
+                        <span>27</span>
+                        <span>28</span>
+                        <span>29</span>
+
+                        <a class="calendar-event"
+                        href="#profile-submit"
+                        aria-label="12월 30일 프로필 제출">30</a>
+
+                        <a class="calendar-event"
+                        href="#opening"
+                        aria-label="12월 31일 개장">31</a>
+
+                    </div>
+
+                </section>
+
+
+                <!-- 2027년 1월 -->
+                <section class="calendar">
+
+                    <h3 class="calendar-heading">
+                        <span class="calendar-year">2027</span>
+                        <span class="calendar-month">01</span> 月
+                    </h3>
+
+                    <div class="calendar-weekdays">
+                        <span>日</span>
+                        <span>月</span>
+                        <span>火</span>
+                        <span>水</span>
+                        <span>木</span>
+                        <span>金</span>
+                        <span>土</span>
+                    </div>
+
+                    <div class="calendar-days">
+
+                        <!-- 1월 1일은 금요일 -->
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                        <span></span>
+
+                        <a class="calendar-event"
+                        href="#episode-01"
+                        aria-label="1월 1일 귀신각시">1</a>
+
+                        <a class="calendar-event"
+                        href="#episode-02"
+                        aria-label="1월 2일 여우사냥">2</a>
+
+                        <a class="calendar-event calendar-rest"
+                        href="#rest"
+                        aria-label="1월 3일 휴식일">3</a>
+
+                        <a class="calendar-event"
+                        href="#episode-03"
+                        aria-label="1월 4일 둔갑쥐">4</a>
+
+                        <a class="calendar-event"
+                        href="#episode-04"
+                        aria-label="1월 5일 하얀 그림자">5</a>
+
+                        <span>6</span>
+                        <span>7</span>
+                        <span>8</span>
+                        <span>9</span>
+                        <span>10</span>
+                        <span>11</span>
+                        <span>12</span>
+                        <span>13</span>
+                        <span>14</span>
+                        <span>15</span>
+                        <span>16</span>
+                        <span>17</span>
+                        <span>18</span>
+                        <span>19</span>
+                        <span>20</span>
+                        <span>21</span>
+                        <span>22</span>
+                        <span>23</span>
+                        <span>24</span>
+                        <span>25</span>
+                        <span>26</span>
+                        <span>27</span>
+                        <span>28</span>
+                        <span>29</span>
+                        <span>30</span>
+                        <span>31</span>
+
+                    </div>
+
+                </section>
+
+            </div>
+
+
+            <!-- 달력 표시 안내 -->
+            <div class="calendar-legend">
+
+                <span>진행 일정</span>
+
+                <span class="legend-rest">휴식일</span>
+
+            </div>
+
+
             <!-- 날짜별 세로형 타임라인 -->
             <ol class="schedule-list">
 
                 <!-- 프로필 제출 -->
-                <li class="schedule-item">
+                <li class="schedule-item" id="profile-submit>
 
                     <div class="schedule-date">
 
@@ -187,7 +374,7 @@
 
 
                 <!-- 개장 -->
-                <li class="schedule-item">
+                <li class="schedule-item" id="opening">
 
                     <div class="schedule-date">
 
@@ -209,7 +396,7 @@
 
 
                 <!-- 첫 번째 이야기 -->
-                <li class="schedule-item">
+                <li class="schedule-item" id="episode-01">
 
                     <div class="schedule-date">
 
@@ -235,7 +422,7 @@
 
 
                 <!-- 두 번째 이야기 -->
-                <li class="schedule-item">
+                <li class="schedule-item" id="episode-02">
 
                     <div class="schedule-date">
 
@@ -283,7 +470,7 @@
 
 
                 <!-- 세 번째 이야기 -->
-                <li class="schedule-item">
+                <li class="schedule-item" id="episode-03">
 
                     <div class="schedule-date">
 
@@ -309,7 +496,7 @@
 
 
                 <!-- 네 번째 이야기 -->
-                <li class="schedule-item">
+                <li class="schedule-item" id="episode-04">
 
                     <div class="schedule-date">
 

@@ -380,3 +380,53 @@
         transition: none;
     }
 }
+
+/* =================================
+   프로필 양식 메뉴
+================================= */
+
+.profile-link .menu-korean {
+
+    font-size: 25px;
+
+    letter-spacing: -3px;
+}
+
+
+/* =================================
+   모바일 5개 메뉴 배치
+================================= */
+
+@media (max-width: 767px) {
+
+    .gnb-list {
+
+        display: grid;
+
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+
+        gap: 6px;
+
+        width: 100%;
+    }
+
+    .gnb-link {
+
+        width: 100%;
+    }
+
+    .profile-link .menu-korean {
+
+        font-size: 17px;
+
+        letter-spacing: -1px;
+
+        line-height: 1.1;
+
+        white-space: normal;
+
+        word-break: keep-all;
+
+        text-align: center;
+    }
+}

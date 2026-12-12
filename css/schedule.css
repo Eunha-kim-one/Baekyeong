@@ -368,3 +368,323 @@
         font-size: 25px;
     }
 }
+
+
+/* =================================
+   미니멀 달력 전체 배치
+================================= */
+
+.calendar-group {
+
+    display: grid;
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 40px;
+
+    margin: 40px auto 20px;
+
+    max-width: 720px;
+}
+
+
+/* =================================
+   달력 연도 및 월
+================================= */
+
+.calendar-heading {
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: baseline;
+
+    gap: 8px;
+
+    font-family: var(--font-menu);
+
+    font-weight: 400;
+
+    margin-bottom: 16px;
+
+    color: var(--color-text);
+}
+
+.calendar-year {
+
+    font-family: var(--font-body);
+
+    font-size: 12px;
+
+    letter-spacing: 2px;
+
+    color: var(--color-secondary);
+}
+
+.calendar-month {
+
+    font-size: 42px;
+}
+
+
+/* =================================
+   달력 요일
+================================= */
+
+.calendar-weekdays {
+
+    display: grid;
+
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+
+    text-align: center;
+
+    font-family: var(--font-menu);
+
+    font-size: 21px;
+
+    padding: 8px 0;
+
+    /* 위아래 가로선만 사용 */
+    border-top: 1px solid rgba(243, 240, 233, 0.35);
+
+    border-bottom: 1px solid rgba(243, 240, 233, 0.12);
+
+    color: var(--color-paper);
+}
+
+
+/* 일요일 색상 */
+.calendar-weekdays span:first-child {
+
+    color: #b99a9a;
+}
+
+
+/* 토요일 색상 */
+.calendar-weekdays span:last-child {
+
+    color: #90a5bc;
+}
+
+
+/* =================================
+   달력 날짜 배치
+================================= */
+
+.calendar-days {
+
+    display: grid;
+
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+
+    text-align: center;
+
+    /* 두 달 달력의 전체 높이 통일 */
+    grid-auto-rows: 44px;
+
+    min-height: 264px;
+
+    padding: 10px 0;
+
+    border-bottom: 1px solid rgba(243, 240, 233, 0.35);
+}
+
+
+/* 날짜 공통 디자인 */
+.calendar-days > span,
+.calendar-days > a {
+
+    position: relative;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    font-family: var(--font-menu);
+
+    font-size: 23px;
+
+    color: var(--color-secondary);
+}
+
+
+/* =================================
+   진행 일정이 있는 날짜
+================================= */
+
+.calendar-days .calendar-event {
+
+    color: var(--color-text);
+
+    transition: color 0.3s ease-in-out;
+}
+
+
+/* 날짜 하단의 작은 원형 점 */
+.calendar-event::after {
+
+    content: "";
+
+    position: absolute;
+
+    bottom: 4px;
+
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    width: 4px;
+
+    height: 4px;
+
+    border-radius: 50%;
+
+    background-color: var(--color-text);
+
+    transition: transform 0.3s ease-in-out;
+}
+
+
+/* 마우스오버 시 날짜와 점 강조 */
+.calendar-event:hover,
+.calendar-event:focus-visible {
+
+    color: #ffffff;
+}
+
+.calendar-event:hover::after,
+.calendar-event:focus-visible::after {
+
+    transform: translateX(-50%) scale(1.6);
+}
+
+
+/* =================================
+   휴식일
+================================= */
+
+.calendar-days .calendar-rest {
+
+    color: var(--color-secondary);
+}
+
+.calendar-rest::after {
+
+    background-color: var(--color-secondary);
+}
+
+
+/* =================================
+   달력 범례
+================================= */
+
+.calendar-legend {
+
+    display: flex;
+
+    justify-content: center;
+
+    gap: 24px;
+
+    margin-bottom: 48px;
+
+    font-size: 12px;
+
+    color: var(--color-paper);
+}
+
+.calendar-legend span {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 8px;
+}
+
+.calendar-legend span::before {
+
+    content: "";
+
+    width: 5px;
+
+    height: 5px;
+
+    border-radius: 50%;
+
+    background-color: var(--color-text);
+}
+
+.calendar-legend .legend-rest::before {
+
+    background-color: var(--color-secondary);
+}
+
+
+/* =================================
+   달력에서 이동한 일정 강조
+================================= */
+
+.schedule-item {
+
+    scroll-margin-top: 40px;
+}
+
+.schedule-item:target .schedule-event {
+
+    color: #ffffff;
+
+    text-shadow: 0 0 12px rgba(243, 240, 233, 0.4);
+}
+
+
+/* =================================
+   모바일 달력
+================================= */
+
+@media (max-width: 767px) {
+
+    .calendar-group {
+
+        /* 모바일에서는 12월, 1월을 세로로 배치 */
+        grid-template-columns: 1fr;
+
+        max-width: 340px;
+
+        gap: 32px;
+    }
+
+    .calendar-month {
+
+        font-size: 36px;
+    }
+
+    .calendar-weekdays {
+
+        font-size: 19px;
+    }
+
+    .calendar-days > span,
+    .calendar-days > a {
+
+        font-size: 21px;
+    }
+}
+
+
+/* =================================
+   애니메이션 최소화 설정
+================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .calendar-event,
+    .calendar-event::after {
+
+        transition: none;
+    }
+}
