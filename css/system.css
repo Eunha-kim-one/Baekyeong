@@ -1,0 +1,265 @@
+/* =================================
+   운영규칙 페이지 타이틀
+================================= */
+
+.system-page .page-subtitle {
+
+    font-family: var(--font-menu);
+
+    font-size: 25px;
+    letter-spacing: 4px;
+
+    color: var(--color-secondary);
+}
+
+
+/* =================================
+   운영규칙 본문
+================================= */
+
+.system-page strong {
+
+    font-weight: 700;
+
+    color: var(--color-text);
+}
+
+
+/* =================================
+   운영규칙 세로형 목차
+================================= */
+
+.system-page .sub-nav {
+
+    /* 화면 높이가 낮아도 목차 전체에 접근 가능 */
+    max-height: 80vh;
+
+    overflow-y: auto;
+}
+
+.system-page .sub-nav-list {
+
+    /* 목차가 9개이므로 세계관보다 간격 축소 */
+    gap: 4px;
+}
+
+.system-page .sub-nav-list a {
+
+    font-size: 21px;
+
+    padding: 5px 0;
+}
+
+
+/* =================================
+   선택된 목차의 글자 강조
+================================= */
+
+.system-page:has(#schedule:target) a[href="#schedule"],
+.system-page:has(#basic:target) a[href="#basic"],
+.system-page:has(#skills:target) a[href="#skills"],
+.system-page:has(#penalty:target) a[href="#penalty"],
+.system-page:has(#investigation:target) a[href="#investigation"],
+.system-page:has(#sharing:target) a[href="#sharing"],
+.system-page:has(#choice:target) a[href="#choice"],
+.system-page:has(#battle:target) a[href="#battle"],
+.system-page:has(#reputation:target) a[href="#reputation"],
+.system-page:not(:has(.content-section:target)) a[href="#schedule"] {
+
+    color: #ffffff;
+}
+
+
+/* =================================
+   선택된 목차의 흰색 점
+================================= */
+
+.system-page:has(#schedule:target) a[href="#schedule"]::before,
+.system-page:has(#basic:target) a[href="#basic"]::before,
+.system-page:has(#skills:target) a[href="#skills"]::before,
+.system-page:has(#penalty:target) a[href="#penalty"]::before,
+.system-page:has(#investigation:target) a[href="#investigation"]::before,
+.system-page:has(#sharing:target) a[href="#sharing"]::before,
+.system-page:has(#choice:target) a[href="#choice"]::before,
+.system-page:has(#battle:target) a[href="#battle"]::before,
+.system-page:has(#reputation:target) a[href="#reputation"]::before,
+.system-page:not(:has(.content-section:target)) a[href="#schedule"]::before {
+
+    background-color: #ffffff;
+
+    transform: scale(1.4);
+}
+
+
+/* =================================
+   본문 내부 페이지 이동 링크
+================================= */
+
+.page-move-link {
+
+    display: inline-block;
+
+    font-family: var(--font-menu);
+
+    font-size: 24px;
+
+    color: var(--color-text);
+
+    padding: 8px 16px;
+
+    border-bottom: 1px solid rgba(243, 240, 233, 0.35);
+
+    transition: background-color 0.3s ease-in-out;
+}
+
+.page-move-link:hover,
+.page-move-link:focus-visible {
+
+    background-color: rgba(243, 240, 233, 0.08);
+}
+
+
+/* =================================
+   표 영역
+================================= */
+
+.table-wrap {
+
+    width: 100%;
+
+    /* 모바일에서 표가 화면보다 넓으면
+       표 영역 안에서만 가로 스크롤 */
+    overflow-x: auto;
+
+    margin: 24px 0;
+}
+
+
+/* =================================
+   운영규칙 표 공통 디자인
+================================= */
+
+.rule-table {
+
+    width: 100%;
+
+    /* 각 셀의 테두리 사이 간격 제거 */
+    border-collapse: collapse;
+
+    font-family: var(--font-body);
+
+    font-size: 15px;
+
+    text-align: center;
+}
+
+
+/* 표 제목 영역 */
+.rule-table th {
+
+    background-color: rgba(120, 135, 151, 0.2);
+
+    font-weight: 600;
+
+    color: var(--color-text);
+
+    padding: 12px 8px;
+}
+
+
+/* 표 내용 영역 */
+.rule-table td {
+
+    padding: 12px 8px;
+
+    border-bottom: 1px solid rgba(243, 240, 233, 0.12);
+
+    white-space: nowrap;
+}
+
+
+/* 정보 없음, 실패 등 비강조 텍스트 */
+.muted-text {
+
+    color: #a5aeb9;
+}
+
+
+/* =================================
+   명칭 및 설명 목록
+================================= */
+
+.rule-definition {
+
+    margin: 24px 0;
+}
+
+/* 패널티 명칭 */
+.rule-definition dt {
+
+    font-family: var(--font-menu);
+
+    font-size: 26px;
+    font-weight: 400;
+
+    color: var(--color-text);
+
+    margin-top: 24px;
+    margin-bottom: 6px;
+}
+
+/* 패널티 세부 설명 */
+.rule-definition dd {
+
+    /* 명칭보다 오른쪽으로 들여쓰기 */
+    margin-left: 12px;
+
+    color: var(--color-paper);
+}
+
+
+/* =================================
+   운영규칙 모바일 반응형
+================================= */
+
+@media (max-width: 767px) {
+
+    .system-page .page-subtitle {
+
+        font-size: 21px;
+    }
+
+    .rule-table {
+
+        font-size: 13px;
+    }
+
+    .rule-table th,
+    .rule-table td {
+
+        padding: 10px 6px;
+    }
+
+    .rule-definition dt {
+
+        font-size: 23px;
+    }
+
+    .rule-definition dd {
+
+        margin-left: 8px;
+    }
+}
+
+
+/* =================================
+   애니메이션 최소화 설정
+================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .page-move-link {
+
+        transition: none;
+    }
+}

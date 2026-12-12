@@ -1,0 +1,968 @@
+
+/* =================================
+   상세페이지 공통 설정
+================================= */
+
+.detail-page {
+
+    /* 배경 이미지와 본문의 쌓임 순서 관리 */
+    isolation: isolate;
+}
+
+
+/* =================================
+   상세페이지 고정 배경 이미지
+================================= */
+
+.detail-page::before {
+
+    content: "";
+
+    /* 스크롤해도 배경은 화면에 고정 */
+    position: fixed;
+
+    /* 화면 전체 영역 사용 */
+    inset: 0;
+
+    /* 배경 이미지 위에 어두운 남색 레이어 적용 */
+    background-image:
+        linear-gradient(
+            rgba(17, 28, 44, 0.65),
+            rgba(17, 28, 44, 0.85)
+        ),
+        url("../assets/images/hero/hero-desktop.webp");
+
+    /* 화면 크기에 맞게 배경 이미지 확대 및 축소 */
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    /* 본문보다 뒤쪽에 배치 */
+    z-index: -1;
+
+    pointer-events: none;
+}
+
+
+/* =================================
+   상세페이지 상단 헤더
+================================= */
+
+.detail-page .header {
+
+    /* 홈과 달리 일반적인 문서 흐름에 배치 */
+    position: relative;
+}
+
+
+/* =================================
+   현재 선택된 페이지 메뉴
+================================= */
+
+/* 현재 페이지에서는 한자 이미지 숨김 */
+.detail-page .gnb-link[aria-current="page"] .menu-img-old-kor {
+
+    opacity: 0;
+}
+
+/* 현재 페이지에서는 청연체 한글 메뉴 표시 */
+.detail-page .gnb-link[aria-current="page"] .menu-korean {
+
+    opacity: 1;
+}
+
+
+/* =================================
+   상세페이지 메인 영역
+================================= */
+
+.detail-main {
+
+    max-width: 1200px;
+
+    margin: 0 auto;
+
+    padding: 32px 40px 100px;
+
+    min-height: 70vh;
+}
+
+
+/* =================================
+   세계관 페이지 레이아웃
+================================= */
+
+.world-page {
+
+    /* 본문과 목차를 위한 두 개의 열 생성 */
+    display: grid;
+
+    /* 본문은 남은 공간, 목차는 180px 사용 */
+    grid-template-columns: minmax(0, 1fr) 180px;
+
+    /* 본문과 목차 사이 간격 */
+    column-gap: 40px;
+
+    align-items: start;
+}
+
+
+/* =================================
+   상세페이지 타이틀
+================================= */
+
+.page-heading {
+
+    text-align: center;
+
+    margin-bottom: 40px;
+}
+
+/* 세계관 타이틀은 본문 영역 위에 배치 */
+.world-page .page-heading {
+
+    grid-column: 1;
+    grid-row: 1;
+}
+
+.page-title-img {
+
+    width: 240px;
+
+    height: auto;
+
+    margin: 0 auto;
+}
+
+/* 이미지 대신 텍스트를 사용하는 페이지 제목 */
+.page-title-text {
+
+    font-family: var(--font-menu);
+
+    font-size: 48px;
+    font-weight: 400;
+
+    color: var(--color-text);
+}
+
+
+/* =================================
+   PC용 세로형 목차
+================================= */
+
+.sub-nav {
+
+    /* 브라우저 화면을 기준으로 위치 고정 */
+    position: fixed;
+
+    /* 화면의 세로 중앙 기준 */
+    top: 50%;
+
+    /* 목차 자신의 높이 절반만큼 위로 이동 */
+    transform: translateY(-50%);
+
+    /* 화면 너비에 따라 우측 위치 조절 */
+    right: max(24px, calc((100vw - 1120px) / 2));
+
+    width: 180px;
+
+    z-index: 90;
+}
+
+
+/* =================================
+   세로형 목차 목록
+================================= */
+
+.sub-nav-list {
+
+    display: flex;
+
+    /* 메뉴를 세로 방향으로 배치 */
+    flex-direction: column;
+
+    align-items: stretch;
+
+    /* 각 메뉴 사이 간격 */
+    gap: 12px;
+}
+
+.sub-nav-list li {
+
+    text-align: left;
+}
+
+
+/* =================================
+   목차 메뉴 텍스트
+================================= */
+
+.sub-nav-list a,
+.mobile-sub-nav-list a {
+
+    /* 점과 글씨를 가로 방향으로 배치 */
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    min-height: 44px;
+
+    padding: 8px 0;
+
+    font-family: var(--font-menu);
+
+    font-size: 23px;
+
+    letter-spacing: -2px;
+
+    /* 선택되지 않은 메뉴의 글자 색상 */
+    color: #929eab;
+
+    transition: color 0.3s ease-in-out;
+}
+
+
+/* =================================
+   목차 메뉴 왼쪽의 원형 점
+================================= */
+
+.sub-nav-list a::before,
+.mobile-sub-nav-list a::before {
+
+    content: "";
+
+    /* 점의 크기 */
+    width: 6px;
+    height: 6px;
+
+    /* 정사각형을 원형으로 변경 */
+    border-radius: 50%;
+
+    /* 비선택 상태의 회색 점 */
+    background-color: #788797;
+
+    /* 메뉴 글씨가 길어도 점의 크기 유지 */
+    flex-shrink: 0;
+
+    transition: background-color 0.3s ease-in-out,
+                transform 0.3s ease-in-out;
+}
+
+
+/* =================================
+   목차 마우스오버 및 키보드 선택 상태
+================================= */
+
+.sub-nav-list a:hover,
+.sub-nav-list a:focus-visible,
+.mobile-sub-nav-list a:hover,
+.mobile-sub-nav-list a:focus-visible {
+
+    color: #ffffff;
+}
+
+.sub-nav-list a:hover::before,
+.sub-nav-list a:focus-visible::before,
+.mobile-sub-nav-list a:hover::before,
+.mobile-sub-nav-list a:focus-visible::before {
+
+    background-color: #ffffff;
+
+    transform: scale(1.4);
+}
+
+
+/* =================================
+   현재 선택된 목차 글씨 강조
+================================= */
+
+.world-page:has(#hejong:target) a[href="#hejong"],
+.world-page:has(#hongryong:target) a[href="#hongryong"],
+.world-page:has(#border:target) a[href="#border"],
+.world-page:has(#guide:target) a[href="#guide"],
+
+/* 처음 접속하면 혜종 3년을 기본 선택 */
+.world-page:not(:has(.content-section:target)) a[href="#hejong"] {
+
+    color: #ffffff;
+}
+
+
+/* =================================
+   현재 선택된 목차 점 강조
+================================= */
+
+.world-page:has(#hejong:target) a[href="#hejong"]::before,
+.world-page:has(#hongryong:target) a[href="#hongryong"]::before,
+.world-page:has(#border:target) a[href="#border"]::before,
+.world-page:has(#guide:target) a[href="#guide"]::before,
+.world-page:not(:has(.content-section:target)) a[href="#hejong"]::before {
+
+    /* 선택된 메뉴의 점은 흰색 */
+    background-color: #ffffff;
+
+    /* 선택된 점의 크기를 조금 확대 */
+    transform: scale(1.4);
+}
+
+
+/* =================================
+   상세페이지 본문 공통 설정
+================================= */
+
+.detail-main .content {
+
+    max-width: 860px;
+
+    margin: 0 auto;
+
+    font-family: var(--font-body);
+
+    font-size: 16px;
+
+    font-weight: 400;
+
+    letter-spacing: 0.2px;
+
+    line-height: 2;
+
+    color: var(--color-paper);
+
+    text-align: justify;
+
+    word-break: keep-all;
+
+    overflow-wrap: anywhere;
+
+    /* 반투명 검은색 본문 패널 */
+    background-color: rgba(0, 0, 0, 0.45);
+
+    /* 본문 패널 모서리 둥글기 */
+    border-radius: 16px;
+
+    /* 본문 패널 내부 여백 */
+    padding: 40px;
+}
+
+
+/* =================================
+   세계관 본문 위치
+================================= */
+
+.world-page .content {
+
+    /* 본문을 왼쪽 열에 배치 */
+    grid-column: 1;
+    grid-row: 2;
+
+    width: 100%;
+
+    margin: 0;
+
+    min-width: 0;
+}
+
+
+/* =================================
+   본문 개별 섹션
+================================= */
+
+.content-section {
+
+    margin-bottom: 64px;
+
+    padding-bottom: 40px;
+
+    /* 본문 섹션 사이의 은은한 구분선 */
+    border-bottom: 1px solid rgba(243, 240, 233, 0.12);
+
+    /* 목차 클릭 시 화면 위쪽 여백 확보 */
+    scroll-margin-top: 32px;
+}
+
+.content-section:last-child {
+
+    border-bottom: none;
+
+    padding-bottom: 0;
+
+    margin-bottom: 0;
+}
+
+
+/* =================================
+   본문 소제목 공통 설정
+================================= */
+
+.content-section h2 {
+
+    margin-bottom: 28px;
+}
+
+
+/* =================================
+   붓글씨 이미지 소제목
+================================= */
+
+.section-title-img {
+
+    width: auto;
+
+    height: 64px;
+
+    max-width: 100%;
+
+    object-fit: contain;
+
+    object-position: left center;
+}
+
+
+/* =================================
+   세계관 소제목 이미지 개별 설정
+================================= */
+
+/* 혜종 3년 */
+#hejong .section-title-img {
+
+    height: 64px;
+}
+
+/* 홍룡 */
+#hongryong .section-title-img {
+
+    height: 76px;
+}
+
+/* 함길도와 평안도 */
+#border .section-title-img {
+
+    height: 64px;
+}
+
+
+/* =================================
+   텍스트 방식의 소제목
+================================= */
+
+.section-title-text {
+
+    font-family: var(--font-menu);
+
+    font-size: 34px;
+    font-weight: 400;
+
+    letter-spacing: -2px;
+
+    color: var(--color-text);
+}
+
+
+/* =================================
+   본문 문단
+================================= */
+
+.content-section p {
+
+    margin-bottom: 24px;
+}
+
+/* 세계관 문서 첫 줄 들여쓰기 */
+.world-page .content-section p {
+
+    text-indent: 1em;
+}
+
+.content-section p:last-child {
+
+    margin-bottom: 0;
+}
+
+
+/* =================================
+   세계관 안내 영역
+================================= */
+
+#guide {
+
+    padding: 32px;
+
+    background-color: rgba(120, 135, 151, 0.08);
+
+    border: 1px solid rgba(243, 240, 233, 0.15);
+
+    border-radius: 12px;
+}
+
+
+/* =================================
+   안내 사항 목록
+================================= */
+
+.guide-list li {
+
+    position: relative;
+
+    padding-left: 22px;
+
+    margin-bottom: 24px;
+}
+
+.guide-list li::before {
+
+    content: "▶";
+
+    position: absolute;
+
+    left: 0;
+    top: 0;
+
+    font-size: 12px;
+
+    color: var(--color-secondary);
+}
+
+.guide-list li:last-child {
+
+    margin-bottom: 0;
+}
+
+
+/* =================================
+   페이지 상단 이동
+================================= */
+
+.back-to-top {
+
+    text-align: center;
+
+    margin-top: 56px;
+}
+
+.world-page .back-to-top {
+
+    grid-column: 1;
+}
+
+.back-to-top a {
+
+    display: inline-block;
+
+    font-family: var(--font-menu);
+
+    font-size: 23px;
+
+    color: var(--color-secondary);
+
+    padding: 8px 16px;
+
+    transition: color 0.3s ease-in-out;
+}
+
+.back-to-top a:hover,
+.back-to-top a:focus-visible {
+
+    color: var(--color-text);
+}
+
+
+/* =================================
+   모바일 목차 기본 설정
+================================= */
+
+/* PC에서는 모바일용 목차 숨김 */
+.mobile-sub-nav {
+
+    display: none;
+}
+
+
+/* =================================
+   태블릿 반응형 레이아웃
+================================= */
+
+@media (max-width: 1023px) {
+
+    .detail-main {
+
+        padding: 24px 5% 80px;
+    }
+
+    .page-title-img {
+
+        width: 210px;
+    }
+
+    .sub-nav-list a {
+
+        font-size: 21px;
+    }
+}
+
+
+/* =================================
+   좁은 화면 및 모바일 목차
+================================= */
+
+@media (max-width: 900px) {
+
+    /* 본문을 한 개의 열로 변경 */
+    .world-page {
+
+        display: block;
+
+        padding: 24px 16px 100px;
+    }
+
+    /* PC용 목차 숨김 */
+    .sub-nav {
+
+        display: none;
+    }
+
+    /* 좁은 화면에서 본문 영역 최대한 확보 */
+    .detail-main .content {
+
+        max-width: 860px;
+
+        margin: 0 auto;
+
+        padding: 28px 24px;
+    }
+
+    /* 모바일에서는 한옥 처마 중심으로 배경 표시 */
+    .detail-page::before {
+
+        background-position: left center;
+    }
+
+
+    /* =================================
+       모바일용 접이식 목차
+    ================================= */
+
+    .mobile-sub-nav {
+
+        display: block;
+
+        /* 스크롤과 관계없이 화면에 고정 */
+        position: fixed;
+
+        right: 16px;
+
+        bottom: calc(24px + env(safe-area-inset-bottom));
+
+        z-index: 110;
+
+        background-color: rgba(9, 15, 23, 0.96);
+
+        border: 1px solid rgba(243, 240, 233, 0.25);
+
+        border-radius: 12px;
+
+        padding: 10px 16px;
+
+        max-width: calc(100vw - 32px);
+
+        max-height: 70vh;
+
+        overflow-y: auto;
+
+        font-family: var(--font-menu);
+
+        color: var(--color-text);
+    }
+
+    /* 목차 열기 및 닫기 버튼 */
+    .mobile-sub-nav summary {
+
+        font-size: 23px;
+
+        cursor: pointer;
+    }
+
+    .mobile-sub-nav-list {
+
+        display: flex;
+
+        flex-direction: column;
+
+        gap: 4px;
+
+        margin-top: 12px;
+    }
+
+    .mobile-sub-nav-list a {
+
+        font-size: 21px;
+
+        padding: 8px 4px;
+    }
+}
+
+
+/* =================================
+   모바일 본문 반응형 레이아웃
+================================= */
+
+@media (max-width: 767px) {
+
+    .detail-main {
+
+        padding: 24px 16px 100px;
+    }
+
+    .page-heading {
+
+        margin-bottom: 28px;
+    }
+
+    .page-title-img {
+
+        width: 170px;
+    }
+
+    .page-title-text {
+
+        font-size: 36px;
+    }
+
+    .detail-main .content {
+
+        font-size: 15px;
+
+        line-height: 1.9;
+
+        text-align: left;
+
+        padding: 24px 20px;
+
+        border-radius: 12px;
+    }
+
+    .content-section {
+
+        margin-bottom: 40px;
+
+        padding-bottom: 28px;
+    }
+
+    .section-title-img,
+    #hejong .section-title-img,
+    #hongryong .section-title-img,
+    #border .section-title-img {
+
+        height: 48px;
+    }
+
+    .section-title-text {
+
+        font-size: 28px;
+    }
+
+    #guide {
+
+        padding: 20px;
+    }
+}
+
+
+/* =================================
+   애니메이션 최소화 접근성 설정
+================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .sub-nav-list a,
+    .sub-nav-list a::before,
+    .mobile-sub-nav-list a,
+    .mobile-sub-nav-list a::before,
+    .back-to-top a {
+
+        transition: none;
+    }
+
+    html {
+
+        scroll-behavior: auto;
+    }
+}
+
+
+/* =================================
+   공지사항 페이지 전용 스타일
+================================= */
+
+/* 기존 공지 메뉴 이미지를 페이지 타이틀로 재사용 */
+.notice-page .notice-title {
+
+    width: 240px;
+    height: auto;
+
+    margin: 0 auto;
+}
+
+
+/* =================================
+   페이지 타이틀 하단 한글 표기
+================================= */
+
+.notice-page .page-subtitle {
+
+    font-family: var(--font-menu);
+
+    font-size: 25px;
+    letter-spacing: 4px;
+
+    color: var(--color-secondary);
+}
+
+
+/* =================================
+   공지사항 본문 제목
+================================= */
+
+.notice-heading {
+
+    font-family: var(--font-body);
+
+    font-size: 18px;
+    font-weight: 600;
+
+    color: var(--color-text);
+
+    margin-bottom: 32px;
+    padding-bottom: 20px;
+
+    border-bottom: 1px solid rgba(243, 240, 233, 0.2);
+}
+
+
+/* =================================
+   공지사항 목록
+================================= */
+
+.notice-list li {
+
+    /* 각각의 공지사항 사이 여백 */
+    margin-bottom: 28px;
+}
+
+.notice-list li:last-child {
+
+    margin-bottom: 0;
+}
+
+
+/* =================================
+   공지사항 내 강조 문장
+================================= */
+
+.notice-page strong {
+
+    /* 원문에서 강조한 부분을 굵고 선명하게 표시 */
+    font-weight: 700;
+
+    color: var(--color-text);
+}
+
+
+/* =================================
+   본문 내부 페이지 이동 링크
+================================= */
+
+.inline-link {
+
+    color: var(--color-text);
+
+    font-weight: 600;
+
+    /* 기존 링크 초기화 설정에 밑줄 다시 적용 */
+    text-decoration: underline;
+
+    /* 밑줄과 글자 사이 간격 */
+    text-underline-offset: 4px;
+}
+
+
+/* =================================
+   공지사항 숙지 확인 영역
+================================= */
+
+.notice-confirm {
+
+    /* 일반 공지사항과 확인 문구 구분 */
+    margin-top: 48px;
+    padding: 32px 16px 8px;
+
+    border-top: 1px solid rgba(243, 240, 233, 0.2);
+
+    text-align: center;
+}
+
+.notice-confirm p {
+
+    margin-bottom: 16px;
+}
+
+
+/* =================================
+   신청서 기재 문구
+================================= */
+
+.confirm-phrase {
+
+    font-family: var(--font-menu);
+
+    font-size: 32px;
+
+    letter-spacing: -2px;
+
+    line-height: 1.6;
+
+    color: var(--color-text);
+}
+
+
+/* =================================
+   공지사항 모바일 반응형
+================================= */
+
+@media (max-width: 767px) {
+
+    .notice-page .notice-title {
+
+        width: 180px;
+    }
+
+    .notice-page .page-subtitle {
+
+        font-size: 21px;
+    }
+
+    .notice-heading {
+
+        font-size: 16px;
+
+        margin-bottom: 24px;
+    }
+
+    .notice-list li {
+
+        margin-bottom: 24px;
+    }
+
+    .notice-confirm {
+
+        margin-top: 32px;
+
+        padding: 24px 4px 0;
+    }
+
+    .confirm-phrase {
+
+        font-size: 25px;
+    }
+}

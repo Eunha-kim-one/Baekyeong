@@ -1,0 +1,370 @@
+/* =================================
+   일정 페이지 타이틀
+================================= */
+
+.schedule-page .page-subtitle {
+
+    font-family: var(--font-menu);
+
+    font-size: 25px;
+    letter-spacing: 4px;
+
+    color: var(--color-secondary);
+}
+
+
+/* =================================
+   전체 러닝 기간
+================================= */
+
+.schedule-period {
+
+    font-family: var(--font-menu);
+
+    font-size: 24px;
+
+    color: var(--color-text);
+}
+
+
+/* =================================
+   세로형 일정 목록
+================================= */
+
+.schedule-list {
+
+    /* 타임라인 실선의 위치 기준점 */
+    position: relative;
+
+    max-width: 580px;
+
+    margin: 40px auto 16px;
+
+    /* 날짜 영역 너비를 변수로 지정 */
+    --date-width: 130px;
+
+    --timeline-gap: 40px;
+}
+
+
+/* =================================
+   타임라인 세로 실선
+================================= */
+
+.schedule-list::before {
+
+    content: "";
+
+    position: absolute;
+
+    /* 날짜와 일정 사이 중앙에 실선 배치 */
+    left: calc(var(--date-width) + var(--timeline-gap) / 2);
+
+    top: 50px;
+    bottom: 50px;
+
+    width: 1px;
+
+    background-color: rgba(243, 240, 233, 0.3);
+}
+
+
+/* =================================
+   개별 일정
+================================= */
+
+.schedule-item {
+
+    position: relative;
+
+    display: grid;
+
+    /* 왼쪽 날짜, 오른쪽 일정 배치 */
+    grid-template-columns: var(--date-width) minmax(0, 1fr);
+
+    column-gap: var(--timeline-gap);
+
+    align-items: center;
+
+    min-height: 100px;
+}
+
+
+/* =================================
+   타임라인 원형 점
+================================= */
+
+.schedule-item::before {
+
+    content: "";
+
+    position: absolute;
+
+    /* 세로 실선의 위치와 동일하게 설정 */
+    left: calc(var(--date-width) + var(--timeline-gap) / 2);
+
+    top: 50%;
+
+    /* 점 자체의 가로 및 세로 중앙 정렬 */
+    transform: translate(-50%, -50%);
+
+    width: 8px;
+    height: 8px;
+
+    border-radius: 50%;
+
+    background-color: var(--color-text);
+}
+
+
+/* =================================
+   날짜 표시 영역
+================================= */
+
+.schedule-date {
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: flex-end;
+
+    line-height: 1.4;
+}
+
+/* 연도 */
+.schedule-year {
+
+    font-size: 12px;
+
+    letter-spacing: 2px;
+
+    color: var(--color-secondary);
+}
+
+/* 월 및 일 */
+.schedule-date time {
+
+    font-family: var(--font-menu);
+
+    font-size: 34px;
+
+    color: var(--color-text);
+}
+
+/* 요일 및 시각 */
+.schedule-time {
+
+    font-family: var(--font-body);
+
+    font-size: 13px;
+
+    color: #a5aeb9;
+}
+
+
+/* =================================
+   일정 명칭
+================================= */
+
+.schedule-event {
+
+    font-family: var(--font-menu);
+
+    font-size: 32px;
+
+    letter-spacing: -2px;
+
+    color: var(--color-text);
+
+    text-align: left;
+}
+
+/* 이야기 회차 번호 */
+.episode-number {
+
+    font-size: 22px;
+
+    color: var(--color-secondary);
+
+    margin-right: 6px;
+}
+
+
+/* =================================
+   휴식일 디자인
+================================= */
+
+.rest-day::before {
+
+    background-color: var(--color-secondary);
+}
+
+.rest-day .schedule-event,
+.rest-day .schedule-date time {
+
+    color: var(--color-secondary);
+}
+
+
+/* =================================
+   일일 진행 시간표
+================================= */
+
+.daily-schedule {
+
+    display: grid;
+
+    /* 조사 60분 : 정보 공유 30분 : 최종 선택 30분 */
+    grid-template-columns: 2fr 1fr 1fr;
+
+    gap: 4px;
+
+    margin-top: 32px;
+}
+
+
+/* =================================
+   일일 시간표 개별 영역
+================================= */
+
+.daily-item {
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 6px;
+
+    padding: 24px 8px;
+
+    min-height: 140px;
+
+    border-radius: 8px;
+
+    text-align: center;
+}
+
+
+/* 조사 영역 */
+.daily-investigation {
+
+    background-color: rgba(120, 135, 151, 0.30);
+}
+
+/* 정보 공유 영역 */
+.daily-sharing {
+
+    background-color: rgba(120, 135, 151, 0.22);
+}
+
+/* 최종 선택 영역 */
+.daily-choice {
+
+    background-color: rgba(120, 135, 151, 0.14);
+}
+
+
+/* =================================
+   일일 일정 글씨
+================================= */
+
+.daily-time {
+
+    font-size: 13px;
+
+    color: var(--color-paper);
+}
+
+.daily-name {
+
+    font-family: var(--font-menu);
+
+    font-size: 27px;
+
+    letter-spacing: -2px;
+
+    color: var(--color-text);
+}
+
+.daily-duration {
+
+    font-size: 12px;
+
+    color: #a5aeb9;
+}
+
+
+/* =================================
+   일정 모바일 반응형
+================================= */
+
+@media (max-width: 767px) {
+
+    .schedule-page .page-subtitle {
+
+        font-size: 21px;
+    }
+
+    .schedule-period {
+
+        font-size: 20px;
+    }
+
+    .schedule-list {
+
+        /* 모바일에서는 날짜 영역 축소 */
+        --date-width: 75px;
+
+        --timeline-gap: 28px;
+
+        margin-top: 24px;
+    }
+
+    .schedule-date time {
+
+        font-size: 28px;
+    }
+
+    .schedule-event {
+
+        font-size: 26px;
+    }
+
+    .episode-number {
+
+        font-size: 17px;
+
+        margin-right: 4px;
+    }
+
+    .schedule-time {
+
+        font-size: 11px;
+    }
+
+
+    /* 모바일에서는 일일 일정도 세로형으로 전환 */
+    .daily-schedule {
+
+        grid-template-columns: 1fr;
+
+        gap: 6px;
+    }
+
+    .daily-item {
+
+        min-height: 84px;
+
+        padding: 16px 12px;
+    }
+
+    .daily-name {
+
+        font-size: 25px;
+    }
+}
