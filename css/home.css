@@ -1,0 +1,382 @@
+/* =================================
+   메인 페이지 상단 헤더
+================================= */
+
+.header {
+    /* 일반적인 문서 배치에서 벗어나
+       메인 배경 이미지 위에 헤더를 배치 */
+    position: absolute;
+
+    /* 화면 왼쪽 상단을 기준으로 배치 */
+    top: 0;
+    left: 0;
+
+    width: 100%;
+
+    /* 로고와 메뉴를 가로로 배치 */
+    display: flex;
+
+    /* 로고는 왼쪽, 메뉴는 오른쪽 */
+    justify-content: space-between;
+
+    /* 세로 방향 중앙 정렬 */
+    align-items: center;
+
+    /* 위아래 24px, 좌우 화면 너비의 5% 여백 */
+    padding: 24px 5%;
+
+    /* 헤더 배경 완전 투명 */
+    background: transparent;
+
+    /* 다른 요소보다 앞쪽에 표시 */
+    z-index: 100;
+}
+
+
+/* =================================
+   상단 로고
+================================= */
+
+.logo {
+    display: block;
+    width: 100px;
+
+    /* 이미지 적용 전 임시 텍스트 스타일 */
+    font-size: 28px;
+    font-weight: 500;
+    letter-spacing: 4px;
+
+    color: var(--color-text);
+}
+
+.logo img {
+    width: 100%;
+    height: auto;
+}
+
+
+/* =================================
+   GNB 메뉴 목록
+================================= */
+
+.gnb-list {
+    /* 메뉴를 가로 방향으로 배치 */
+    display: flex;
+
+    /* 메뉴 사이의 간격 */
+    gap: 32px;
+
+    /* 세로 방향 중앙 정렬 */
+    align-items: center;
+}
+
+.gnb-item {
+    /* 메뉴 영역이 임의로 줄어들지 않도록 설정 */
+    flex-shrink: 0;
+}
+
+
+/* =================================
+   개별 메뉴 링크
+================================= */
+
+.gnb-link {
+    /* 자식 이미지의 위치 기준점 설정 */
+    position: relative;
+
+    /* 너비와 높이를 지정할 수 있는
+       독립적인 인라인 상자로 변경 */
+    display: inline-block;
+
+    /* 한자와 한글 이미지가 공통으로 사용할 영역 */
+    width: 110px;
+    height: 48px;
+
+    /* 마우스를 올리면 손가락 커서 표시 */
+    cursor: pointer;
+}
+
+
+/* =================================
+   개별 메뉴 하단 실선
+================================= */
+
+.gnb-link::after {
+
+    /* 내용이 없는 가상 요소 생성 */
+    content: "";
+
+    /* 부모인 gnb-link를 기준으로 배치 */
+    position: absolute;
+
+    /* 부모 요소의 가로 중앙에서 시작 */
+    left: 50%;
+
+    /* 실선 자신의 너비 절반만큼 왼쪽으로 이동 */
+    transform: translateX(-50%);
+
+    /* 실선의 가로 길이 */
+    width: 110%;
+
+    /* 실선의 세로 위치 */
+    bottom: -6px;
+
+    /* 기본 실선 두께 */
+    height: 0.5px;
+
+    /* 실선의 끝부분을 둥글게 처리 */
+    border-radius: 5px;
+
+    /* 기본 실선 색상 */
+    background-color: var(--color-text);
+    opacity: 0.4;
+
+    /* 마우스 이벤트에 관여하지 않도록 설정 */
+    pointer-events: none;
+
+    /* 실선 두께 및 투명도 전환 효과 */
+    transition: height 0.3s ease-in-out,
+                opacity 0.3s ease-in-out;
+}
+
+
+/* =================================
+   선택된 메뉴 실선 강조
+================================= */
+
+.gnb-link:hover::after,
+.gnb-link:focus-visible::after,
+.gnb-link[aria-current="page"]::after {
+
+    /* 선택 시 실선을 굵고 선명하게 표시 */
+    height: 1.5px;
+    opacity: 1;
+}
+
+
+/* =================================
+   한자 및 한글 메뉴 공통 설정
+================================= */
+
+.menu-img,
+.menu-korean {
+    /* 일반적인 문서 배치 흐름에서 벗어나
+       부모인 gnb-link를 기준으로 배치 */
+    position: absolute;
+
+    /* 부모의 왼쪽 위를 기준으로 배치
+       한자 이미지와 한글 텍스트를 같은 자리에 겹침 */
+    top: 0;
+    left: 0;
+
+    /* 부모 영역 전체를 사용 */
+    width: 100%;
+    height: 100%;
+
+    /* 불투명도가 변경될 때 0.45초간
+       부드럽게 전환 */
+    transition: opacity 0.45s ease-in-out;
+
+    /* 마우스 이벤트는 부모 링크에서 처리 */
+    pointer-events: none;
+
+    /* 글자 및 이미지 선택 방지 */
+    user-select: none;
+}
+
+
+/* =================================
+   한자 이미지 개별 설정
+================================= */
+
+.menu-img-old-kor {
+
+    /* 이미지 원본 비율 유지 */
+    object-fit: contain;
+
+    /* 이미지 중앙 정렬 */
+    object-position: center;
+
+    /* 기본 상태에서 한자 이미지 표시 */
+    opacity: 1;
+}
+
+
+/* =================================
+   한글 메뉴 개별 설정
+================================= */
+
+.menu-korean {
+
+    /* common.css에서 선언한 청연체 사용 */
+    font-family: var(--font-menu);
+
+    /* 한글 메뉴 글자 크기 */
+    font-size: 32px;
+
+    /* 글자 두께 */
+    font-weight: 400;
+
+    /* 한글 자간 좁히기 */
+    letter-spacing: -5px;
+
+    /* 글자 색상 */
+    color: var(--color-text);
+
+    /* 글자를 가로 및 세로 중앙에 배치 */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    /* 글자가 여러 줄로 나뉘는 것을 방지 */
+    white-space: nowrap;
+
+    /* 기본 상태에서는 한글 메뉴 숨기기 */
+    opacity: 0;
+}
+
+
+/* =================================
+   마우스오버 및 키보드 선택 상태
+================================= */
+
+/* 부모 링크 위에 마우스를 올리면
+   한자 이미지가 서서히 사라짐 */
+.gnb-link:hover .menu-img-old-kor,
+.gnb-link:focus-visible .menu-img-old-kor {
+    opacity: 0;
+}
+
+/* 동시에 청연체 한글 메뉴가 서서히 나타남 */
+.gnb-link:hover .menu-korean,
+.gnb-link:focus-visible .menu-korean {
+    opacity: 1;
+}
+
+
+
+/* =================================
+   메인 콘텐츠 영역
+================================= */
+
+.main {
+    /* 화면 전체 높이를 최소 높이로 사용 */
+    min-height: 100vh;
+
+    /* 메인 배경 이미지 적용 */
+    background-image: url("../assets/images/hero/hero-desktop.webp");
+
+    /* 화면 전체를 배경 이미지로 채움 */
+    background-size: cover;
+
+    /* 배경 이미지의 위치를 중앙에 배치 */
+    background-position: center;
+
+    /* 이미지 반복 방지 */
+    background-repeat: no-repeat;
+}
+
+
+/* =================================
+   태블릿 반응형 레이아웃
+================================= */
+
+@media (max-width: 1023px) {
+
+    .header {
+        padding: 20px 4%;
+    }
+
+    .logo {
+        width: 80px;
+        font-size: 24px;
+    }
+
+    .gnb-list {
+        gap: 20px;
+    }
+
+    .gnb-link {
+        width: 90px;
+        height: 40px;
+    }
+
+    .menu-korean {
+        font-size: 20px;
+    }
+}
+
+
+/* =================================
+   모바일 반응형 레이아웃
+================================= */
+
+@media (max-width: 767px) {
+
+    .header {
+        /* 로고와 메뉴를 위아래로 배치 */
+        flex-direction: column;
+
+        gap: 16px;
+        padding: 16px 12px;
+    }
+
+    .logo {
+        width: 70px;
+        font-size: 22px;
+        text-align: center;
+    }
+
+    .gnb {
+        width: 100%;
+    }
+
+    .gnb-list {
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .gnb-link {
+        width: clamp(60px, 20vw, 100px);
+        height: 44px;
+    }
+
+    .menu-korean {
+        font-size: 18px;
+        letter-spacing: -1px;
+    }
+}
+
+
+/* =================================
+   마우스오버가 불가능한 터치 환경
+================================= */
+
+@media (hover: none) {
+
+    /* 터치 환경에서는 한자 이미지를 숨김 */
+    .menu-img-old-kor {
+        opacity: 0;
+    }
+
+    /* 청연체 한글 메뉴를 기본으로 표시 */
+    .menu-korean {
+        opacity: 1;
+    }
+}
+
+
+/* =================================
+   애니메이션 최소화 접근성 설정
+================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    /* 애니메이션 최소화를 설정한 사용자는
+       한자와 한글이 즉시 전환되도록 처리 */
+    .menu-img,
+    .menu-korean {
+        transition: none;
+    }
+}
