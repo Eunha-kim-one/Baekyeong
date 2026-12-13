@@ -512,3 +512,346 @@ body .header .gnb-link[aria-current="page"]::after {
         transition: none;
     }
 }
+
+
+/* =================================
+   메인페이지 : 타이틀 화면
+================================= */
+
+.home-page {
+
+    position: relative;
+    isolation: isolate;
+
+    display: flex;
+    flex-direction: column;
+
+    min-height: 100vh;
+    min-height: 100svh;
+}
+
+/* 기존 공통 산수화 배경 */
+
+.home-page::before {
+
+    content: "";
+
+    position: fixed;
+    inset: 0;
+
+    background-image: var(--background-image);
+    background-size: cover;
+    background-position: center;
+
+    z-index: -1;
+    pointer-events: none;
+}
+
+/* 헤더가 중앙 타이틀을 가리지 않도록 배치 */
+
+.home-page .header {
+
+    position: relative;
+    flex-shrink: 0;
+}
+
+/* 메인 영역 */
+
+.home-page .main {
+
+    position: relative;
+
+    flex: 1;
+    min-height: 0;
+
+    display: grid;
+    place-items: center;
+
+    padding: 40px 24px 80px;
+
+    background: transparent;
+
+    overflow: hidden;
+}
+
+
+/* =================================
+   중앙 타이틀
+================================= */
+
+.hero {
+
+    position: relative;
+    z-index: 2;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    text-align: center;
+
+    width: 100%;
+}
+
+.hero-title {
+
+    width: clamp(200px, 27vw, 410px);
+
+    filter: drop-shadow(
+        0 0 28px rgba(223, 196, 155, 0.18)
+    );
+}
+
+.hero-title img {
+
+    width: 100%;
+    height: auto;
+}
+
+
+/* =================================
+   금빛 타이틀 구분선
+================================= */
+
+.hero-divider {
+
+    width: min(280px, 65vw);
+    height: 1px;
+
+    margin: 24px 0;
+
+    background: linear-gradient(
+        to right,
+        transparent,
+        var(--color-gold),
+        transparent
+    );
+}
+
+.hero-caption {
+
+    color: var(--color-gold-light);
+
+    font-family: var(--font-menu);
+    font-size: 24px;
+    letter-spacing: 5px;
+}
+
+
+/* =================================
+   세계관 진입 버튼
+================================= */
+
+.hero-enter {
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 16px;
+
+    margin-top: 36px;
+    padding: 12px 36px;
+
+    border: 1px solid var(--color-gold);
+    border-radius: 3px;
+
+    background: rgba(13, 17, 24, 0.55);
+
+    color: var(--color-text);
+
+    font-family: var(--font-menu);
+    font-size: 23px;
+
+    transition:
+        background-color 0.4s ease,
+        box-shadow 0.4s ease,
+        color 0.4s ease;
+}
+
+.hero-enter:hover,
+.hero-enter:focus-visible {
+
+    color: var(--color-gold-light);
+
+    background-color: rgba(182, 154, 112, 0.12);
+
+    box-shadow: 0 0 24px
+        rgba(182, 154, 112, 0.2);
+}
+
+
+/* =================================
+   메인페이지 운문 레이어
+================================= */
+
+.hero-decor {
+
+    position: absolute;
+    inset: 0;
+
+    z-index: 0;
+    pointer-events: none;
+}
+
+.hero-cloud {
+
+    position: absolute;
+
+    width: clamp(260px, 35vw, 600px);
+
+    max-width: none;
+    height: auto;
+
+    opacity: 0.75;
+}
+
+.hero-cloud-left {
+
+    left: -6vw;
+    top: 12%;
+
+    animation:
+        hero-cloud-float 12s ease-in-out infinite;
+}
+
+.hero-cloud-right {
+
+    right: -6vw;
+    bottom: 12%;
+
+    animation:
+        hero-cloud-float 16s ease-in-out
+        infinite reverse;
+}
+
+
+/* =================================
+   운문의 독립적인 부유 효과
+================================= */
+
+@keyframes hero-cloud-float {
+
+    0%, 100% {
+
+        transform: translate3d(0, 0, 0);
+    }
+
+    50% {
+
+        transform: translate3d(24px, -12px, 0);
+    }
+}
+
+
+/* =================================
+   안개 레이어
+================================= */
+
+.hero-mist {
+
+    position: absolute;
+    inset: 35% -15% -15%;
+
+    background:
+        radial-gradient(
+            ellipse at 20% 70%,
+            rgba(151, 167, 183, 0.15),
+            transparent 60%
+        ),
+        radial-gradient(
+            ellipse at 80% 55%,
+            rgba(151, 167, 183, 0.12),
+            transparent 60%
+        );
+
+    animation:
+        hero-mist-flow 24s ease-in-out infinite;
+}
+
+@keyframes hero-mist-flow {
+
+    0%, 100% {
+
+        transform: translateX(-3%);
+        opacity: 0.5;
+    }
+
+    50% {
+
+        transform: translateX(3%);
+        opacity: 0.85;
+    }
+}
+
+
+/* =================================
+   모바일 반응형
+================================= */
+
+@media (max-width: 767px) {
+
+    .home-page::before {
+
+        background-position: 74% center;
+    }
+
+    .home-page .main {
+
+        padding: 32px 20px 64px;
+    }
+
+    .hero-title {
+
+        width: min(60vw, 270px);
+    }
+
+    .hero-caption {
+
+        font-size: 19px;
+        letter-spacing: 3px;
+    }
+
+    .hero-enter {
+
+        font-size: 20px;
+        padding: 10px 28px;
+    }
+
+    .hero-cloud {
+
+        width: 65vw;
+        opacity: 0.45;
+    }
+
+    .hero-cloud-left {
+
+        left: -22vw;
+        top: 8%;
+    }
+
+    .hero-cloud-right {
+
+        right: -22vw;
+        bottom: 8%;
+    }
+}
+
+
+/* =================================
+   모션 최소화 접근성
+================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .hero-cloud,
+    .hero-mist {
+
+        animation: none;
+    }
+
+    .hero-enter {
+
+        transition: none;
+    }
+}
