@@ -25,12 +25,7 @@
     inset: 0;
 
     /* 배경 이미지 위에 어두운 남색 레이어 적용 */
-    background-image:
-        linear-gradient(
-            rgba(17, 28, 44, 0.65),
-            rgba(17, 28, 44, 0.85)
-        ),
-        url("../assets/images/hero/hero-desktop.webp");
+   background-image: var(--background-image);
 
     /* 화면 크기에 맞게 배경 이미지 확대 및 축소 */
     background-size: cover;
@@ -337,10 +332,13 @@
     overflow-wrap: anywhere;
 
     /* 반투명 검은색 본문 패널 */
-    background-color: rgba(0, 0, 0, 0.45);
+    background-color: var(--color-panel);
 
     /* 본문 패널 모서리 둥글기 */
-    border-radius: 16px;
+    border: 1px solid var(--color-gold-line);
+
+    /* 본문 패널 모서리 둥글기 */
+    border-radius: 15px;
 
     /* 본문 패널 내부 여백 */
     padding: 40px;

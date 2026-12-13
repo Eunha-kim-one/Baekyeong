@@ -3,16 +3,15 @@
    다른 페이지의 detail.css는 변경하지 않음
 ================================= */
 .artbook-body {
-    --art-gold: #b69a70;
-    --art-ivory: #eee5d5;
-    --art-panel: rgba(9, 14, 21, 0.79);
+    --art-gold: var(--color-gold);
+    --art-ivory: var(--color-text);
+    --art-panel: var(--color-panel);
     overflow-x: clip;
 }
 
 /* 기존 메인 이미지 대신 글씨 없는 산수화 사용 */
 .artbook-body.detail-page::before {
-    background-image: linear-gradient(120deg, rgba(9, 16, 26, .26), rgba(9, 16, 26, .42)),
-        url('../assets/images/decor/gold-landscape.webp');
+    background-image: var(--background-image);
     background-position: center;
     background-size: cover;
 }

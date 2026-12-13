@@ -24,20 +24,34 @@
 ================================= */
 
 :root {
-    --color-background: #111c2c;
+
+    /* 공통 색상 */
+    --color-background: #0d1118;
     --color-primary: #29394d;
-    --color-secondary: #788797;
-    --color-text: #f3f0e9;
+    --color-secondary: #b5ac9e;
+    --color-text: #eee5d5;
     --color-paper: #e4dfd4;
 
-    /* 공통 ui 전용 폰트 */
+    /* 금빛 장식 */
+    --color-gold: #b69a70;
+    --color-gold-light: #dfc49b;
+    --color-gold-line: rgba(182, 154, 112, 0.28);
+
+    /* 본문 패널 */
+    --color-panel: rgba(13, 17, 24, 0.87);
+
+    /* 공통 배경 이미지 */
+    --background-image:
+        linear-gradient(
+            rgba(9, 15, 23, 0.25),
+            rgba(9, 15, 23, 0.60)
+        ),
+        url("../assets/images/decor/gold-landscape.webp");
+
+    /* 공통 폰트 */
     --font-ui: "Noto Sans KR", sans-serif;
-
-    /* 본문 전용 폰트 */
     --font-body: "Pretendard", sans-serif;
-
-    /* 한글 메뉴 전용 폰트 */
-     --font-menu: "GabiaCheongyeon", serif;
+    --font-menu: "GabiaCheongyeon", serif;
 }
 
 

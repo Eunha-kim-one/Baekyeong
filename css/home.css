@@ -264,7 +264,7 @@
     min-height: 100vh;
 
     /* 메인 배경 이미지 적용 */
-    background-image: url("../assets/images/hero/hero-desktop.webp");
+    background-image: var(--background-image);
 
     /* 화면 전체를 배경 이미지로 채움 */
     background-size: cover;
