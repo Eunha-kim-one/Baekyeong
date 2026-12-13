@@ -142,7 +142,11 @@ function makeCard(npc, editable) {
 
     const file = el('input'); file.type = 'file'; file.accept = 'image/*'; file.hidden = true;
     const add = button('npc-add', '+'); add.setAttribute('aria-label', npc.name + ' 이미지 선택');
-    wrap.append(file, add);
+    const remove = button('npc-remove', '×');
+    remove.setAttribute('aria-label', npc.name + ' 이미지 제거');
+    remove.title = '이미지 제거';
+    remove.hidden = true;
+    wrap.append(file, add, remove);
     const editor = el('fieldset', 'npc-editor');
     editor.append(el('legend', '', '총괄 편집'));
     const name = el('input'); name.type = 'text'; name.maxLength = 30; name.value = npc.name;
@@ -152,21 +156,24 @@ function makeCard(npc, editable) {
         const row = el('label', '', label); row.append(input); editor.append(row);
     }
     const actions = el('div', 'npc-actions');
-    const remove = button('npc-export', '이미지 제거');
     const reset = button('npc-export', '수정 취소');
     const save = button('npc-export', 'DB 저장');
-    actions.append(remove, reset, save); editor.append(actions);
+    actions.append(reset, save); editor.append(actions);
     const status = el('p', 'npc-note'); status.setAttribute('role', 'status'); editor.append(status);
     card.append(editor);
     const isDirty = () => name.value !== original.name || url.value !== original.profileUrl || pendingPortrait !== original.portrait;
-    function refreshControls() { save.disabled = saving || !isDirty(); remove.disabled = !pendingPortrait; }
+    function refreshControls() {
+        save.disabled = saving || editor.disabled || !isDirty();
+        remove.hidden = !pendingPortrait;
+        remove.disabled = saving || editor.disabled || !canEdit();
+    }
     cards.set(npc.id, { isDirty });
     refreshControls();
     for (const input of [name, url]) input.addEventListener('input', () => { refreshControls(); status.textContent = '아직 저장되지 않았습니다.'; });
     add.addEventListener('click', () => { if (!saving && canEdit()) { file.value = ''; file.click(); } });
     file.addEventListener('change', async () => {
         if (!file.files[0] || saving || !canEdit()) return;
-        add.disabled = true; save.disabled = true; editor.disabled = true;
+        add.disabled = true; editor.disabled = true; refreshControls();
         const ticket = generation;
         try {
             await openCrop(file.files[0], value => {
@@ -182,7 +189,9 @@ function makeCard(npc, editable) {
         }
     });
     remove.addEventListener('click', () => {
-        pendingPortrait = ''; showPortrait('', original.name); refreshControls();
+        if (saving || editor.disabled || !canEdit() || !pendingPortrait) return;
+        pendingPortrait = ''; showPortrait('', name.value || original.name); refreshControls();
+        add.focus();
         status.textContent = '이미지 제거 예정 · 아직 저장되지 않았습니다.';
     });
     reset.addEventListener('click', () => {
@@ -201,7 +210,7 @@ function makeCard(npc, editable) {
         if (rawUrl && (!cleanUrl || cleanUrl.length > 2048)) { status.textContent = '올바른 Google Docs 문서 주소를 입력해 주세요.'; return; }
         if (pendingPortrait && !validPortrait(pendingPortrait)) { status.textContent = '이미지를 다시 선택해 주세요.'; return; }
         const next = { name: cleanName, portrait: pendingPortrait, profileUrl: cleanUrl };
-        saving = true; editor.disabled = true; add.disabled = true; setBusy(1);
+        saving = true; editor.disabled = true; add.disabled = true; refreshControls(); setBusy(1);
         status.textContent = '저장 중…';
         try {
             const ref = doc(db, 'npcs', npc.id);
