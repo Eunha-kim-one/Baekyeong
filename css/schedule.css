@@ -327,7 +327,8 @@
 
     .schedule-date time {
 
-        font-size: 28px;
+        font-size: 22px;
+        white-space: nowrap;
     }
 
     .schedule-event {
