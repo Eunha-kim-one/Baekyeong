@@ -1,0 +1,934 @@
+<!DOCTYPE html>
+<!-- 조선기담 백영 운영규칙 페이지 -->
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+
+    <!-- 모바일 반응형 웹을 위한 기본 설정 -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>운영규칙 | 조선기담 : 백영白影</title>
+
+    <!-- 공통 스타일 -->
+    <link rel="stylesheet" href="css/common.css">
+
+    <!-- 상단 헤더 및 GNB 스타일 -->
+    <link rel="stylesheet" href="css/home.css">
+
+    <!-- 상세페이지 공통 스타일 -->
+    <link rel="stylesheet" href="css/detail.css">
+
+    <!-- 운영규칙 전용 스타일 -->
+    <link rel="stylesheet" href="css/system.css">
+</head>
+
+<body class="detail-page">
+
+    <!-- 상단 헤더 영역 -->
+    <header class="header">
+
+        <!-- 로고 영역 -->
+        <a class="logo" href="index.html" aria-label="조선기담 백영 메인으로 이동">
+            <img
+                src="assets/images/logo/baekyeong-logo.png"
+                alt=""
+                aria-hidden="true">
+        </a>
+
+        <!-- 페이지 이동을 위한 네비게이션 영역 -->
+        <nav class="gnb" aria-label="주 메뉴">
+
+            <ul class="gnb-list">
+
+                <!-- 세계관 메뉴 -->
+                <li class="gnb-item">
+                    <a class="gnb-link"
+                       href="world.html"
+                       aria-label="세계관 페이지로 이동">
+
+                        <img
+                            class="menu-img menu-img-old-kor"
+                            src="assets/images/menu/world-old-kor.png"
+                            alt=""
+                            aria-hidden="true">
+
+                        <span class="menu-korean" aria-hidden="true">
+                            세계관
+                        </span>
+                    </a>
+                </li>
+
+                <!-- 운영규칙 메뉴 -->
+                <li class="gnb-item">
+                    <a class="gnb-link"
+                       href="system.html"
+                       aria-label="운영규칙 페이지로 이동"
+                       aria-current="page">
+
+                        <img
+                            class="menu-img menu-img-old-kor"
+                            src="assets/images/menu/rule-old-kor.png"
+                            alt=""
+                            aria-hidden="true">
+
+                        <span class="menu-korean" aria-hidden="true">
+                            운영규칙
+                        </span>
+                    </a>
+                </li>
+
+                <!-- 일정 메뉴 -->
+                <li class="gnb-item">
+                    <a class="gnb-link"
+                       href="schedule.html"
+                       aria-label="일정 페이지로 이동">
+
+                        <img
+                            class="menu-img menu-img-old-kor"
+                            src="assets/images/menu/schedule-old-kor.png"
+                            alt=""
+                            aria-hidden="true">
+
+                        <span class="menu-korean" aria-hidden="true">
+                            일정
+                        </span>
+                    </a>
+                </li>
+
+                <!-- 공지 메뉴 -->
+                <li class="gnb-item">
+                    <a class="gnb-link"
+                       href="notice.html"
+                       aria-label="공지 페이지로 이동">
+
+                        <img
+                            class="menu-img menu-img-old-kor"
+                            src="assets/images/menu/notice-old-kor.png"
+                            alt=""
+                            aria-hidden="true">
+
+                        <span class="menu-korean" aria-hidden="true">
+                            공지
+                        </span>
+                    </a>
+                </li>
+                
+                <!-- 프로필 양식 메뉴 -->
+                <li class="gnb-item">
+
+                    <a class="gnb-link profile-link"
+                    href="https://docs.google.com/document/d/18rjo3nIFGdfo6lIE2_n95tJF4jNE1oEYJw7J21239YE/edit?usp=sharing"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="프로필 양식 새 탭에서 열기">
+
+                        <img
+                            class="menu-img menu-img-old-kor"
+                            src="assets/images/menu/profile-old-kor.png"
+                            alt=""
+                            aria-hidden="true">
+
+                        <span class="menu-korean" aria-hidden="true">
+                            프로필 양식
+                        </span>
+
+                    </a>
+
+                </li>
+            </ul>
+
+        </nav>
+
+    </header>
+
+    <!-- 운영규칙 메인 콘텐츠 영역 -->
+    <main class="detail-main world-page system-page">
+
+        <!-- 운영규칙 페이지 타이틀 -->
+        <div class="page-heading">
+            <h1>
+                <img
+                    class="page-title-img"
+                    src="assets/images/menu/rule-old-kor.png"
+                    alt="規則 - 운영규칙">
+            </h1>
+            <p class="page-subtitle">운영규칙</p>
+        </div>
+
+        <!-- PC용 세로형 운영규칙 목차 -->
+        <nav class="sub-nav" aria-label="운영규칙 목차">
+            <ul class="sub-nav-list">
+                <li><a href="#basic">기본</a></li>
+                <li><a href="#skills">특성과 판정</a></li>
+                <li><a href="#penalty">패널티</a></li>
+                <li><a href="#investigation">조사</a></li>
+                <li><a href="#sharing">정보공유</a></li>
+                <li><a href="#choice">최종 선택</a></li>
+                <li><a href="#battle">체력과 전투</a></li>
+                <li><a href="#reputation">민심과 경계</a></li>
+            </ul>
+        </nav>
+
+        <!-- 모바일용 접이식 운영규칙 목차 -->
+        <details class="mobile-sub-nav">
+            <summary>목차</summary>
+            <ul class="mobile-sub-nav-list">
+                <li><a href="#basic">기본</a></li>
+                <li><a href="#skills">특성과 판정</a></li>
+                <li><a href="#penalty">패널티</a></li>
+                <li><a href="#investigation">조사</a></li>
+                <li><a href="#sharing">정보공유</a></li>
+                <li><a href="#choice">최종 선택</a></li>
+                <li><a href="#battle">체력과 전투</a></li>
+                <li><a href="#reputation">민심과 경계</a></li>
+            </ul>
+        </details>
+
+        <!-- 운영규칙 본문 -->
+        <article class="content">
+
+            <!-- 기본 -->
+            <section class="content-section" id="basic">
+
+                <h2 class="section-title-text">기본</h2>
+
+                <ul class="guide-list">
+                    <li>&lt;조선기담:백영&gt;은 조사를 메인으로 하는 커뮤니티로, 다이스에 의한 특성 활용 및 상황 전개 요소를 포함합니다.</li>
+                    <li>롤 플레잉은 트위터, 일일 일정(이야기 열기, 조사, 이야기 닫기)은 디스코드를 활용하여 진행합니다. 휴식일을 제외한 매일 저녁 6시, 트위터 총괄 계정을 통해 조사 구역 지도를 공개합니다.</li>
+                    <li>러너는 <strong>3개 조(최소 2인, 최대 4인)</strong>로 나뉘어 조사합니다. 러너들은 휴식일을 제외한 매일 8시까지 당일 조 편성과 조별 조사 시작 구역을 확정하여 총괄 계정에 통보하여야 합니다.</li>
+                
+                </ul>
+                
+                <!-- 디스코드 가입 안내 -->
+                <div class="discord-guide">
+
+                    <img class="discord-logo"
+                        src="assets/images/system/discord-icon.svg"
+                        alt="Discord"
+                        loading="lazy">
+
+                    <h3 class="discord-title">Discord</h3>
+
+                    <span class="discord-description">
+                        일일 조사 및 이야기 진행은
+                        디스코드를 이용합니다.
+                    </span>
+
+                    <a class="discord-link"
+                    href="https://discord.com/register"
+                    target="_blank"
+                    rel="noopener noreferrer">
+
+                        디스코드 가입하기
+
+                        <span aria-hidden="true">›</span>
+
+                    </a>
+
+                </div>
+
+
+                <!-- 일일 진행 흐름도 -->
+                <div class="progress-diagram">
+
+                    <h3 class="progress-title">하룻밤의 진행</h3>
+
+                    <ol class="progress-flow">
+
+                        <li class="progress-step">
+                            <span class="progress-number">一</span>
+                            <span class="progress-time">~22:00</span>
+                            <span class="progress-name">조사</span>
+                            <span class="progress-description">단서 획득</span>
+                        </li>
+
+                        <li class="progress-step">
+                            <span class="progress-number">二</span>
+                            <span class="progress-time">22:00~22:30</span>
+                            <span class="progress-name">정보공유</span>
+                            <span class="progress-description">획득 정보 공유</span>
+                        </li>
+
+                        <li class="progress-step">
+                            <span class="progress-number">三</span>
+                            <span class="progress-time">22:30 이후</span>
+                            <span class="progress-name">최종 선택</span>
+                            <span class="progress-description">마무리 방향 결정</span>
+                        </li>
+
+                    </ol>
+
+                    <div class="progress-result">
+                        <span class="progress-result-title">이야기의 결말</span>
+                        <span class="progress-description">
+                            매일의 선택은 최종 엔딩에 영향을 미칠 수 있습니다.
+                        </span>
+                    </div>
+
+                </div>
+
+            </section>
+
+            
+            <!-- 특성과 판정 -->
+            <section class="content-section" id="skills">
+
+                <h2 class="section-title-text">특성과 판정</h2>
+
+                <!-- 특성 분배 규칙 -->
+                <div class="skill-points">
+
+                    <div>
+                        <strong>5</strong>
+                        <span>총 분배 가능 점수</span>
+                    </div>
+
+                    <div>
+                        <strong>3</strong>
+                        <span>특성당 최대 점수</span>
+                    </div>
+
+                </div>
+
+                <div class="skill-note">
+                    15개의 특성에 자유롭게 분배할 수 있으며,
+                    각 특성은 조사에서 유용하게 활용할 수 있습니다.
+                </div>
+
+                <!-- 특성별 카드 -->
+                <div class="skill-grid">
+
+                    <div class="skill-card">
+                        <img class="skill-symbol"
+                            src="assets/images/system/skill-body.webp"
+                            alt=""
+                            loading="lazy">
+
+                        <h3>체술</h3>
+
+                        <ul>
+                            <li>무예</li>
+                            <li>포박</li>
+                            <li>은밀</li>
+                        </ul>
+                    </div>
+
+                    <div class="skill-card">
+                        <img class="skill-symbol"
+                            src="assets/images/system/skill-social.webp"
+                            alt=""
+                            loading="lazy">
+
+                        <h3>상호작용</h3>
+
+                        <ul>
+                            <li>논리</li>
+                            <li>위협</li>
+                            <li>회유</li>
+                        </ul>
+                    </div>
+
+                    <div class="skill-card">
+                        <img class="skill-symbol"
+                            src="assets/images/system/skill-perception.webp"
+                            alt=""
+                            loading="lazy">
+
+                        <h3>지각</h3>
+
+                        <ul>
+                            <li>시각</li>
+                            <li>청각</li>
+                            <li>후각</li>
+                        </ul>
+                    </div>
+
+                    <div class="skill-card">
+                        <img class="skill-symbol"
+                            src="assets/images/system/skill-craft.webp"
+                            alt=""
+                            loading="lazy">
+
+                        <h3>기술</h3>
+
+                        <ul>
+                            <li>손재주</li>
+                            <li>추적</li>
+                            <li>치료</li>
+                        </ul>
+                    </div>
+
+                    <div class="skill-card">
+                        <img class="skill-symbol"
+                            src="assets/images/system/skill-knowledge.webp"
+                            alt=""
+                            loading="lazy">
+
+                        <h3>지식</h3>
+
+                        <ul>
+                            <li>역사</li>
+                            <li>본초</li>
+                            <li>역술</li>
+                        </ul>
+                    </div>
+
+                </div>
+
+                <!-- 판정 방식 -->
+                <div class="judgment-diagram">
+
+                    <h3 class="progress-title">판정 방식</h3>
+
+                    <div class="judgment-formula">
+
+                        <div class="judgment-value">
+                            <strong>1D6</strong>
+                            <span>주사위값</span>
+                        </div>
+
+                        <span class="judgment-operator">+</span>
+
+                        <div class="judgment-value">
+                            <strong>0 ~ 3</strong>
+                            <span>특성 보정치</span>
+                        </div>
+
+                        <span class="judgment-operator">=</span>
+
+                        <div class="judgment-value">
+                            <strong>판정값</strong>
+                            <span>판정 결과</span>
+                        </div>
+
+                    </div>
+
+                    <div class="skill-note">
+                        투자하지 않은 특성의 보정치는 0입니다.<br>
+                        패널티가 있을 경우 해당 효과를 별도로 반영합니다.
+                    </div>
+
+                    <div class="judgment-arrow" aria-hidden="true">↓</div>
+
+                    <!-- 판정 결과 -->
+                    <div class="judgment-results">
+
+                        <div class="judgment-result result-none">
+                            <strong>4 미만</strong>
+                            <span>정보 없음</span>
+                        </div>
+
+                        <div class="judgment-result result-basic">
+                            <strong>4 ~ 5</strong>
+                            <span>기본 정보</span>
+                        </div>
+
+                        <div class="judgment-result result-extra">
+                            <strong>6 ~ 7</strong>
+                            <span>추가 정보 1</span>
+                        </div>
+
+                        <div class="judgment-result result-high">
+                            <strong>8</strong>
+                            <span>추가 정보 2</span>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- 패널티 -->
+            <section class="content-section" id="penalty">
+
+                <h2 class="section-title-text">패널티</h2>
+
+                <ul class="guide-list">
+                    <li>판정에 실패한 캐릭터는 당일 조사에 한정하여 패널티가 발생합니다. 같은 패널티는 중첩되지 않으며, 서로 다른 패널티는 함께 적용됩니다.</li>
+                </ul>
+                <!-- 패널티 종류별 카드 -->
+                <dl class="penalty-grid">
+                    <div class="penalty-card">
+                        <dt>
+                            <img class="penalty-image" src="assets/images/system/penalty-reputation.webp" alt="" width="624" height="624" loading="lazy">
+                            <span class="penalty-name">불쾌한 평판</span>
+                        </dt>
+                        <dd>
+                            <span class="penalty-effect">
+                                <span>당일 체술 및 상호작용 특성 사용 시</span>
+                                <strong>-2</strong>
+                            </span>
+                            <span class="penalty-cause">체술·상호작용 판정 실패 시</span>
+                        </dd>
+                    </div>
+                    <div class="penalty-card">
+                        <dt>
+                            <img class="penalty-image" src="assets/images/system/penalty-anxiety.webp" alt="" width="624" height="624" loading="lazy">
+                            <span class="penalty-name">초조한 마음</span>
+                        </dt>
+                        <dd>
+                            <span class="penalty-effect">
+                                <span>당일 기술 및 지각 특성 사용 시</span>
+                                <strong>-2</strong>
+                            </span>
+                            <span class="penalty-cause">기술·지각 판정 실패 시</span>
+                        </dd>
+                    </div>
+                    <div class="penalty-card">
+                        <dt>
+                            <img class="penalty-image" src="assets/images/system/penalty-judgment.webp" alt="" width="624" height="624" loading="lazy">
+                            <span class="penalty-name">섣부른 판단</span>
+                        </dt>
+                        <dd>
+                            <span class="penalty-effect">
+                                <span>당일 지식 특성 사용 시</span>
+                                <strong>-2</strong>
+                            </span>
+                            <span class="penalty-cause">지식 판정 실패 시</span>
+                        </dd>
+                    </div>
+                    <div class="penalty-card">
+                        <dt>
+                            <img class="penalty-image" src="assets/images/system/penalty-suspicion.webp" alt="" width="624" height="624" loading="lazy">
+                            <span class="penalty-name">경계의 대상</span>
+                        </dt>
+                        <dd>
+                            <span class="penalty-effect">
+                                <span>당일 판정 요구값</span>
+                                <strong>+2</strong>
+                            </span>
+                            <span class="penalty-cause">NPC를 자극하거나 판정을 강행할 경우</span>
+                            <span class="penalty-example">예: 회유 4 이상 필요 → 회유 6 이상 필요</span>
+                        </dd>
+                    </div>
+                </dl>
+
+            </section>
+
+            <!-- 조사 -->
+            <section class="content-section" id="investigation">
+
+                <h2 class="section-title-text">조사</h2>
+
+
+                <!-- 조사 구역 예시 지도 -->
+                <figure class="investigation-map">
+
+                    <div class="investigation-map-area">
+
+                        <img
+                            src="assets/images/system/investigation-map.webp"
+                            alt="관아, 민가, 정자, 다리와 농경지가 있는 조선시대 마을의 조사 구역 예시도"
+                            loading="lazy"
+                            width="1672"
+                            height="941">
+
+                        <!-- 지도 위 장소 명칭 -->
+
+                        <span class="map-label"
+                            style="--x: 44%; --y: 37%;">
+                            관아
+                        </span>
+
+                        <span class="map-label"
+                            style="--x: 18%; --y: 73%;">
+                            민가
+                        </span>
+
+                        <span class="map-label"
+                            style="--x: 83%; --y: 46%;">
+                            정자
+                        </span>
+
+                        <span class="map-label"
+                            style="--x: 42%; --y: 71%;">
+                            다리
+                        </span>
+
+                        <span class="map-label"
+                            style="--x: 69%; --y: 73%;">
+                            농경지
+                        </span>
+
+                    </div>
+
+                    <figcaption>
+                        조사 구역 예시도
+                        <span>
+                            실제 조사 구역은 당일 공개됩니다.
+                        </span>
+                    </figcaption>
+
+                </figure>
+
+                <ul class="guide-list">
+                    <li>조사는 당일 공개된 지도 내에서만 가능하며, 조사에 참여한 인원은 당일 정보 공유 시간 전까지 트위터 타임라인을 사용할 수 없습니다.</li>
+                    <li><em>활동구역에서 특정한 활동을 수행하면 조사에 도움이 되는 물건(체력 포션, NPC에 대한 정보, 아이템 등)을 얻을 수 있습니다. (수정 필요)</em></li>
+                    <li>전체 일정 중 2회, 조사 인원이 부족할 경우 특정 조사 구역을 지정하여 MPC를 단독으로 조사 보낼 수 있으며, MPC는 아이템 또는 고급 정보를 획득합니다. 그러나 일정 확률로 복귀하지 않을 수 있으며, 이 경우 MPC가 획득한 아이템 및 고급 정보는 러너에게 귀속 또는 공유되지 않습니다.</li>
+                </ul>
+
+            </section>
+
+            <!-- 정보공유 -->
+            <section class="content-section" id="sharing">
+
+                <h2 class="section-title-text">정보공유</h2>
+
+                <ul class="guide-list">
+                    <li>휴식일을 제외한 매일 22:00~22:30, 트위터 타임라인에서 퍼블릭 트윗을 통해 조사 결과를 공유하고, 당일 조사의 마무리 방향을 결정합니다.</li>
+                    <li><em>단, 클라이맥스와 조서에서 쓰려는 정보는 공유 단서 시트에 기록한 것만 효력이 있습니다. (수정 필요)</em></li>
+                    <li>조사로 얻은 물건은 공유할 수 있습니다. 소문, 구두 정보와 같은 무형의 정보는 공유 조서 시트에 기록하여 아이템화한 것만 공유할 수 있습니다.</li>
+                </ul>
+
+            </section>
+
+            <!-- 최종 선택 -->
+            <section class="content-section" id="choice">
+
+                <h2 class="section-title-text">최종 선택</h2>
+
+                <ul class="guide-list">
+                    <li>조사 결과를 바탕으로 러너들은 조사의 마무리 방향을 결정합니다. 결정된 내용에 따라 전투가 발생할 수 있습니다.</li>
+                    <li>5분 단위 6라운드로 진행하며, 각 라운드마다 참여한 러너들은 행동을 하나씩 선언합니다.</li>
+                </ul>
+
+            </section>
+
+            
+            <!-- 체력과 전투 -->
+            <section class="content-section" id="battle">
+
+                <h2 class="section-title-text">체력과 전투</h2>
+
+                <!-- 체력 하트 원본 도형 -->
+                <svg class="battle-svg-defs" aria-hidden="true">
+                    <defs>
+                        <symbol id="battle-heart" viewBox="0 0 64 64">
+
+                            <!-- 하트 외곽 -->
+                            <path
+                                d="M32 57C24 49 4 36 4 20
+                                C4 3 24 0 32 15
+                                C40 0 60 3 60 20
+                                C60 36 40 49 32 57Z"
+                                fill="var(--heart-fill)"
+                                stroke="var(--heart-border)"
+                                stroke-width="2"/>
+
+                            <!-- 중앙 마름모 -->
+                            <path
+                                d="M32 18L42 30L32 42L22 30Z"
+                                fill="var(--heart-diamond)"/>
+
+                        </symbol>
+                    </defs>
+                </svg>
+
+                <!-- 체력 상태 -->
+                <div class="health-diagram">
+
+                    <h3 class="progress-title">체력</h3>
+
+                    <!-- 기본 체력 -->
+                    <div class="health-row">
+
+                        <span class="health-label">기본 체력</span>
+
+                        <div class="health-hearts" aria-hidden="true">
+                            <svg class="hp-heart hp-full" viewBox="0 0 64 64">
+                                <use href="#battle-heart"/>
+                            </svg>
+                            <svg class="hp-heart hp-full" viewBox="0 0 64 64">
+                                <use href="#battle-heart"/>
+                            </svg>
+                            <svg class="hp-heart hp-full" viewBox="0 0 64 64">
+                                <use href="#battle-heart"/>
+                            </svg>
+                        </div>
+
+                        <span class="health-count">3/3</span>
+
+                    </div>
+
+                    <!-- 1회 피격 -->
+                    <div class="health-row">
+
+                        <span class="health-label">1회 피격</span>
+
+                        <div class="health-hearts" aria-hidden="true">
+                            <svg class="hp-heart hp-full" viewBox="0 0 64 64">
+                                <use href="#battle-heart"/>
+                            </svg>
+                            <svg class="hp-heart hp-full" viewBox="0 0 64 64">
+                                <use href="#battle-heart"/>
+                            </svg>
+                            <svg class="hp-heart" viewBox="0 0 64 64">
+                                <use href="#battle-heart"/>
+                            </svg>
+                        </div>
+
+                        <span class="health-count">2/3</span>
+
+                    </div>
+
+                    <!-- 2회 피격 -->
+                    <div class="health-row">
+
+                        <span class="health-label">2회 피격</span>
+
+                        <div class="health-hearts" aria-hidden="true">
+                            <svg class="hp-heart hp-full" viewBox="0 0 64 64">
+                                <use href="#battle-heart"/>
+                            </svg>
+                            <svg class="hp-heart" viewBox="0 0 64 64">
+                                <use href="#battle-heart"/>
+                            </svg>
+                            <svg class="hp-heart" viewBox="0 0 64 64">
+                                <use href="#battle-heart"/>
+                            </svg>
+                        </div>
+
+                        <span class="health-count">1/3</span>
+
+                    </div>
+
+                    <!-- 행동 불능 -->
+                    <div class="health-row health-disabled">
+
+                        <span class="health-label">
+
+                        <svg class="health-warning"
+                            viewBox="0 0 24 24"
+                            aria-hidden="true">
+
+                            <path d="M12 2L23 21H1Z"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="1.5"
+                                stroke-linejoin="round"/>
+
+                            <path d="M12 8V14"
+                                stroke="currentColor"
+                                stroke-width="2"
+                                stroke-linecap="round"/>
+
+                            <circle cx="12" cy="17" r="1"
+                                    fill="currentColor"/>
+
+                        </svg>
+
+                        행동 불능
+
+                    </span>
+
+                        <div class="health-hearts" aria-hidden="true">
+                            <svg class="hp-heart" viewBox="0 0 64 64">
+                                <use href="#battle-heart"/>
+                            </svg>
+                            <svg class="hp-heart" viewBox="0 0 64 64">
+                                <use href="#battle-heart"/>
+                            </svg>
+                            <svg class="hp-heart" viewBox="0 0 64 64">
+                                <use href="#battle-heart"/>
+                            </svg>
+                        </div>
+
+                        <span class="health-count">0/3</span>
+
+                    </div>
+
+                    <div class="skill-note">
+                        피격 시 체력 1칸 감소 · 체력 0칸 시 행동 불능
+                    </div>
+
+                </div>
+
+                <!-- 전투 진행 -->
+                <div class="battle-diagram">
+
+                    <h3 class="progress-title">행동 선언</h3>
+
+                    <div class="skill-note">
+                        전투 시 공격과 치료 중 하나를 선언합니다.
+                    </div>
+
+                    <div class="battle-actions">
+
+                        <!-- 공격 -->
+                        <div class="battle-action battle-attack">
+
+                            <img class="skill-symbol"
+                                src="assets/images/system/skill-body.webp"
+                                alt=""
+                                loading="lazy">
+
+                            <h4>공격</h4>
+
+                            <span class="battle-skill">무예 · 포박</span>
+
+                            <span class="battle-description">
+                                해당 특성값만큼 보정
+                            </span>
+
+                        </div>
+
+                        <!-- 치료 -->
+                        <div class="battle-action battle-heal">
+
+                            <img class="skill-symbol"
+                                src="assets/images/system/skill-craft.webp"
+                                alt=""
+                                loading="lazy">
+
+                            <h4>치료</h4>
+
+                            <span class="battle-skill">치료 · 본초</span>
+
+                            <span class="battle-description">
+                                해당 특성값만큼 보정
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                    <!-- 두 행동의 판정 과정 연결 -->
+                    <svg class="battle-connector"
+                        viewBox="0 0 400 60"
+                        preserveAspectRatio="none"
+                        aria-hidden="true">
+
+                        <path
+                            d="M100 0V15Q100 25 110 25
+                            H290Q300 25 300 15V0
+                            M200 25V52
+                            M194 44L200 53L206 44"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.2"/>
+
+                    </svg>
+
+                    <!-- 판정 계산식 -->
+                    <div class="battle-formula">
+                        <strong>1D6 + 특성 보정값</strong>
+                        <span>전투 판정</span>
+                    </div>
+
+                    <div class="judgment-arrow" aria-hidden="true">↓</div>
+
+                    <!-- 판정 결과 -->
+                <div class="battle-results">
+
+                    <div class="judgment-result battle-fail">
+                        <strong>4 미만</strong>
+                        <span class="battle-outcome">
+                            <span aria-hidden="true">✕</span> 실패
+                        </span>
+                    </div>
+
+                    <div class="judgment-result battle-success">
+                        <strong>4 이상</strong>
+                        <span class="battle-outcome">
+                            <span aria-hidden="true">○</span> 성공
+                        </span>
+                    </div>
+
+                </div>
+            </section>
+
+
+            <!-- 민심과 경계 -->
+            <section class="content-section" id="reputation">
+
+                <h2 class="section-title-text">민심과 경계</h2>
+
+                <div class="reputation-grid">
+
+                    <!-- 민심 -->
+                    <div class="reputation-card">
+
+                        <img class="reputation-image"
+                            src="assets/images/system/reputation-public.webp"
+                            alt=""
+                            loading="lazy">
+
+                        <h3 class="reputation-name">민심</h3>
+
+                        <span class="reputation-hanja">民心</span>
+
+                        <div class="reputation-description">
+                            백성들의 신뢰와 지지.
+                        </div>
+
+                    </div>
+
+                    <!-- 경계 -->
+                    <div class="reputation-card">
+
+                        <img class="reputation-image"
+                            src="assets/images/system/reputation-alert.webp"
+                            alt=""
+                            loading="lazy">
+
+                        <h3 class="reputation-name">경계</h3>
+
+                        <span class="reputation-hanja">警戒</span>
+
+                        <div class="reputation-description">
+                            일행을 향한 경계와 의심.
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <ul class="guide-list">
+
+                    <li>
+                        매 조사의 최종 방향 선택에 따라
+                        <strong>민심</strong>과
+                        <strong>경계</strong> 수치가 변합니다.
+                    </li>
+
+                    <li>
+                        매 조사가 끝날 때마다 수치의 변화와
+                        누적값을 공지합니다.
+                        이 수치는 앞으로의 조사와 엔딩에
+                        영향을 미칠 수 있습니다.
+                    </li>
+
+                </ul>
+
+            </section>
+
+
+        </article>
+
+        <!-- 페이지 상단 이동 -->
+        <div class="back-to-top">
+            <a href="#">맨 위로 ↑</a>
+        </div>
+
+    </main>
+
+    <!-- 운영규칙 목차 스크롤 연동 -->
+    <script src="js/system.js"></script>
+
+    <div class="ai-credit">
+
+        <span>AI Illustration · OpenAI ChatGPT</span>
+
+        <p>
+            본 사이트의 일부 삽화 및 장식 이미지는
+            AI를 활용하여 제작되었습니다.
+        </p>
+
+    </div>
+
+</body>
+
+</html>

@@ -31,63 +31,118 @@
 
 .system-page .sub-nav {
 
-    /* 화면 높이가 낮아도 목차 전체에 접근 가능 */
     max-height: 80vh;
-
     overflow-y: auto;
 }
 
 .system-page .sub-nav-list {
 
-    /* 목차가 9개이므로 세계관보다 간격 축소 */
+    position: relative;
+
     gap: 4px;
+
+    padding-left: 10px;
 }
+
+
+/* 목차를 연결하는 세로선 */
+
+.system-page .sub-nav-list::before {
+
+    content: "";
+
+    position: absolute;
+
+    top: 22px;
+    bottom: 22px;
+    left: 13px;
+
+    width: 1px;
+
+    background: linear-gradient(
+        to bottom,
+        transparent,
+        rgba(182, 154, 112, 0.5),
+        transparent
+    );
+
+    pointer-events: none;
+}
+
+
+/* 목차 글씨 */
 
 .system-page .sub-nav-list a {
 
-    font-size: 21px;
+    position: relative;
+
+    font-size: 22px;
+    letter-spacing: -1px;
 
     padding: 5px 0;
+
+    color: #a5aeb9;
+}
+
+
+/* 목차의 원형 점 */
+
+.system-page .sub-nav-list a::before {
+
+    position: relative;
+
+    background-color: #929eab;
+
+    transition:
+        background-color 0.3s ease,
+        box-shadow 0.3s ease,
+        transform 0.3s ease;
 }
 
 
 /* =================================
-   선택된 목차의 글자 강조
+   현재 읽고 있는 목차
 ================================= */
 
-.system-page:has(#schedule:target) a[href="#schedule"],
-.system-page:has(#basic:target) a[href="#basic"],
-.system-page:has(#skills:target) a[href="#skills"],
-.system-page:has(#penalty:target) a[href="#penalty"],
-.system-page:has(#investigation:target) a[href="#investigation"],
-.system-page:has(#sharing:target) a[href="#sharing"],
-.system-page:has(#choice:target) a[href="#choice"],
-.system-page:has(#battle:target) a[href="#battle"],
-.system-page:has(#reputation:target) a[href="#reputation"],
-.system-page:not(:has(.content-section:target)) a[href="#schedule"] {
+.system-page .sub-nav-list a[aria-current="location"],
+.system-page .mobile-sub-nav-list a[aria-current="location"] {
 
-    color: #ffffff;
+    color: var(--color-text);
+
+    text-shadow:
+        0 0 12px rgba(223, 196, 155, 0.2);
 }
 
 
-/* =================================
-   선택된 목차의 흰색 점
-================================= */
+/* 활성화된 목차의 빛나는 점 */
 
-.system-page:has(#schedule:target) a[href="#schedule"]::before,
-.system-page:has(#basic:target) a[href="#basic"]::before,
-.system-page:has(#skills:target) a[href="#skills"]::before,
-.system-page:has(#penalty:target) a[href="#penalty"]::before,
-.system-page:has(#investigation:target) a[href="#investigation"]::before,
-.system-page:has(#sharing:target) a[href="#sharing"]::before,
-.system-page:has(#choice:target) a[href="#choice"]::before,
-.system-page:has(#battle:target) a[href="#battle"]::before,
-.system-page:has(#reputation:target) a[href="#reputation"]::before,
-.system-page:not(:has(.content-section:target)) a[href="#schedule"]::before {
+.system-page .sub-nav-list a[aria-current="location"]::before,
+.system-page .mobile-sub-nav-list a[aria-current="location"]::before {
 
-    background-color: #ffffff;
+    background-color: #fff5df;
 
     transform: scale(1.4);
+
+    box-shadow:
+        0 0 6px #dfc49b,
+        0 0 14px rgba(223, 196, 155, 0.8);
+}
+
+
+/* 마우스오버 */
+
+.system-page .sub-nav-list a:hover,
+.system-page .sub-nav-list a:focus-visible {
+
+    color: var(--color-text);
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .system-page .sub-nav-list a::before {
+
+        transition: none;
+    }
 }
 
 
@@ -231,7 +286,7 @@
 
     .rule-table {
 
-        font-size: 13px;
+        font-size: 15px;
     }
 
     .rule-table th,
@@ -259,6 +314,1696 @@
 @media (prefers-reduced-motion: reduce) {
 
     .page-move-link {
+
+        transition: none;
+    }
+}
+
+
+/* =================================
+   패널티 카드 레이아웃
+================================= */
+
+.penalty-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, minmax(0, 1fr));
+
+    gap: 16px;
+
+    margin: 32px 0;
+}
+
+/* 개별 카드 */
+
+.penalty-card {
+
+    min-width: 0;
+    text-align: center;
+}
+
+
+/* =================================
+   정사각형 삽화
+================================= */
+
+.penalty-image {
+
+    display: block;
+
+    width: 100%;
+    aspect-ratio: 1 / 1;
+
+    object-fit: cover;
+
+    border: 1px solid var(--color-gold-line);
+    border-radius: 4px;
+
+    transition:
+        filter 0.4s ease,
+        border-color 0.4s ease;
+}
+
+/* 마우스오버 효과 */
+
+.penalty-card:hover .penalty-image {
+
+    filter: brightness(1.15);
+    border-color: var(--color-gold);
+}
+
+
+/* =================================
+   패널티 명칭
+================================= */
+
+.penalty-name {
+
+    display: block;
+    margin: 12px 0;
+
+    font-family: var(--font-menu);
+    font-size: clamp(19px, 1.6vw, 25px);
+
+    color: var(--color-text);
+
+    word-break: keep-all;
+}
+
+
+/* =================================
+   패널티 적용 수치
+================================= */
+
+.penalty-effect {
+
+    display: flex;
+
+    flex-direction: column;
+    align-items: center;
+
+    gap: 4px;
+
+    font-size: 15px;
+    color: var(--color-gold-light);
+
+    word-break: keep-all;
+}
+
+.system-page .penalty-effect strong {
+
+    font-family: var(--font-menu);
+    font-size: 34px;
+
+    color: #b48076;
+}
+
+
+/* =================================
+   패널티 발생 조건 및 예시
+================================= */
+
+.penalty-cause,
+.penalty-example {
+
+    display: block;
+
+    margin-top: 8px;
+
+    font-size: 15px;
+    line-height: 1.7;
+
+    color: var(--color-secondary);
+
+    word-break: keep-all;
+}
+
+.penalty-example {
+
+    font-size: 11px;
+}
+
+
+/* =================================
+   모바일 반응형
+================================= */
+
+@media (max-width: 767px) {
+
+    .penalty-grid {
+
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+
+        gap: 24px 12px;
+    }
+
+    .penalty-name {
+        font-size: 21px;
+    }
+
+    .system-page .penalty-effect strong {
+        font-size: 28px;
+    }
+}
+
+
+/* 모션 최소화 */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .penalty-image {
+        transition: none;
+    }
+}
+
+
+/* =================================
+   일일 진행 다이어그램
+================================= */
+
+.progress-diagram {
+
+    margin: 32px 0;
+
+    padding: 24px 12px;
+
+    border-top: 1px solid var(--color-gold-line);
+    border-bottom: 1px solid var(--color-gold-line);
+}
+
+.progress-title {
+
+    font-family: var(--font-menu);
+    font-size: 28px;
+    font-weight: normal;
+
+    text-align: center;
+
+    margin-bottom: 28px;
+
+    color: var(--color-text);
+}
+
+
+/* 가로형 진행 단계 */
+
+.progress-flow {
+
+    display: grid;
+
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    gap: 24px;
+
+    list-style: none;
+
+    padding: 0;
+    margin: 0;
+}
+
+.progress-step {
+
+    position: relative;
+
+    display: flex;
+
+    flex-direction: column;
+    align-items: center;
+
+    gap: 8px;
+
+    text-align: center;
+}
+
+
+/* 단계별 연결 화살표 */
+
+.progress-step:not(:last-child)::after {
+
+    content: "›";
+
+    position: absolute;
+
+    right: -19px;
+    top: 16px;
+
+    font-size: 30px;
+
+    color: var(--color-gold);
+}
+
+
+/* 단계 번호 */
+
+.progress-number {
+
+    display: grid;
+    place-items: center;
+
+    width: 60px;
+    height: 60px;
+
+    border: 1px solid var(--color-gold);
+    border-radius: 50%;
+
+    background: rgba(182, 154, 112, 0.04);
+
+    font-family: var(--font-menu);
+    font-size: 30px;
+
+    color: var(--color-gold-light);
+}
+
+
+/* 단계별 텍스트 */
+
+.progress-time {
+
+    font-size: 18px;
+    font-weight: 600;
+
+    white-space: nowrap;
+
+    color: var(--color-gold-light);
+}
+
+.progress-name {
+
+    font-family: var(--font-menu);
+    font-size: 26px;
+
+    color: var(--color-text);
+
+    word-break: keep-all;
+}
+
+.progress-description {
+
+    font-size: 15px;
+    line-height: 1.7;
+
+    color: var(--color-secondary);
+
+    word-break: keep-all;
+}
+
+
+/* 최종 엔딩 연결 영역 */
+
+.progress-result {
+
+    position: relative;
+
+    display: flex;
+
+    flex-direction: column;
+    align-items: center;
+
+    gap: 8px;
+
+    margin: 48px auto 0;
+    padding: 18px;
+
+    border: 1px solid var(--color-gold-line);
+    border-radius: 4px;
+
+    text-align: center;
+}
+
+.progress-result::before {
+
+    content: "↓";
+
+    position: absolute;
+
+    top: -36px;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    font-size: 24px;
+
+    color: var(--color-gold);
+}
+
+.progress-result-title {
+
+    font-family: var(--font-menu);
+    font-size: 24px;
+
+    color: var(--color-gold-light);
+}
+
+
+/* =================================
+   모바일 진행 다이어그램
+================================= */
+
+@media (max-width: 767px) {
+
+    .progress-flow {
+
+        grid-template-columns: 1fr;
+
+        gap: 36px;
+    }
+
+    .progress-step:not(:last-child)::after {
+
+        content: "↓";
+
+        right: auto;
+        top: auto;
+        bottom: -32px;
+
+        left: 50%;
+
+        transform: translateX(-50%);
+
+        font-size: 22px;
+    }
+
+    .progress-number {
+
+        width: 48px;
+        height: 48px;
+
+        font-size: 25px;
+    }
+
+    .progress-name {
+
+        font-size: 23px;
+    }
+}
+
+
+/* =================================
+   특성 분배 점수
+================================= */
+
+.skill-points {
+
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    margin: 24px 0 12px;
+
+    text-align: center;
+}
+
+.skill-points > div {
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.skill-points > div + div {
+
+    border-left: 1px solid var(--color-gold-line);
+}
+
+.system-page .skill-points strong {
+
+    font-family: var(--font-menu);
+    font-size: 52px;
+    line-height: 1.3;
+
+    color: var(--color-gold-light);
+}
+
+.skill-points span {
+
+    font-size: 14px;
+    color: var(--color-text);
+}
+
+.skill-note {
+
+    margin: 12px 0;
+
+    font-size: 14px;
+    line-height: 1.8;
+
+    color: var(--color-secondary);
+
+    text-align: center;
+    word-break: keep-all;
+}
+
+
+/* =================================
+   특성별 카드
+================================= */
+
+.skill-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(5, minmax(0, 1fr));
+
+    gap: 10px;
+
+    margin: 28px 0;
+}
+
+.skill-card {
+
+    min-width: 0;
+
+    padding: 20px 8px;
+
+    background-color: rgba(182, 154, 112, 0.04);
+
+    border: 1px solid var(--color-gold-line);
+    border-radius: 4px;
+
+    text-align: center;
+
+    transition:
+        background-color 0.3s ease,
+        border-color 0.3s ease;
+}
+
+.skill-card:hover {
+
+    background-color: rgba(182, 154, 112, 0.08);
+
+    border-color: var(--color-gold);
+}
+
+
+/* 전통문양 픽토그램 */
+
+.skill-symbol {
+
+    display: block;
+
+    width: 90px;
+    max-width: 100%;
+
+    aspect-ratio: 1 / 1;
+
+    object-fit: contain;
+
+    margin: 0 auto;
+
+    transition: filter 0.3s ease;
+}
+
+.skill-card:hover .skill-symbol {
+
+    filter: brightness(1.2);
+}
+
+
+/* 특성 명칭 */
+
+.skill-card h3 {
+
+    margin: 8px 0 12px;
+    padding-bottom: 12px;
+
+    border-bottom: 1px solid var(--color-gold-line);
+
+    font-family: var(--font-menu);
+    font-weight: normal;
+    font-size: 22px;
+
+    color: var(--color-gold-light);
+
+    word-break: keep-all;
+}
+
+
+/* 세부 특성 목록 */
+
+.skill-card ul {
+
+    list-style: none;
+
+    padding: 0;
+    margin: 0;
+
+    font-size: 15px;
+    line-height: 2.2;
+}
+
+
+/* =================================
+   판정 계산식
+================================= */
+
+.judgment-diagram {
+
+    margin-top: 32px;
+    padding-top: 24px;
+
+    border-top: 1px solid var(--color-gold-line);
+
+    text-align: center;
+}
+
+.judgment-formula {
+
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1fr) auto
+        minmax(0, 1fr) auto
+        minmax(0, 1fr);
+
+    align-items: center;
+
+    gap: 12px;
+
+    margin: 24px 0;
+}
+
+.judgment-value {
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    gap: 4px;
+
+    min-width: 0;
+}
+
+.system-page .judgment-value strong {
+
+    font-family: var(--font-menu);
+    font-size: 32px;
+
+    color: var(--color-gold-light);
+
+    white-space: nowrap;
+}
+
+.judgment-value span {
+
+    font-size: 14px;
+
+    color: var(--color-secondary);
+}
+
+.judgment-operator {
+
+    font-size: 26px;
+
+    color: var(--color-gold);
+}
+
+.judgment-arrow {
+
+    margin: 16px 0;
+
+    font-size: 26px;
+
+    color: var(--color-gold);
+}
+
+
+/* =================================
+   판정 결과 카드
+================================= */
+
+.judgment-results {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, minmax(0, 1fr));
+
+    gap: 10px;
+}
+
+.judgment-result {
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    gap: 6px;
+
+    padding: 16px 6px;
+
+    background-color: rgba(182, 154, 112, 0.04);
+
+    border-top: 2px solid currentColor;
+
+    text-align: center;
+}
+
+.system-page .judgment-result strong {
+
+    font-family: var(--font-menu);
+    font-size: 26px;
+    font-weight: normal;
+
+    color: inherit;
+}
+
+.judgment-result span {
+
+    font-size: 14px;
+
+    color: var(--color-text);
+}
+
+.result-none {
+    color: #818996;
+}
+
+.result-basic {
+    color: var(--color-secondary);
+}
+
+.result-extra {
+    color: var(--color-gold);
+}
+
+.result-high {
+    color: var(--color-gold-light);
+}
+
+
+/* =================================
+   하단 여백 정리
+================================= */
+
+.system-page #skills {
+
+    padding-bottom: 20px;
+    margin-bottom: 32px;
+}
+
+
+/* =================================
+   모바일 반응형
+================================= */
+
+@media (max-width: 767px) {
+
+    .skill-grid {
+
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+    .skill-card:last-child {
+
+        grid-column: 1 / -1;
+    }
+
+    .skill-card:last-child ul {
+
+        display: flex;
+        justify-content: center;
+
+        gap: 24px;
+    }
+
+    .skill-symbol {
+
+        width: 76px;
+    }
+
+    .system-page .skill-points strong {
+
+        font-size: 42px;
+    }
+
+    .skill-card h3 {
+
+        font-size: 20px;
+    }
+
+    .judgment-formula {
+
+        gap: 6px;
+    }
+
+    .system-page .judgment-value strong {
+
+        font-size: 20px;
+    }
+
+    .judgment-value span {
+
+        font-size: 12px;
+    }
+
+    .judgment-operator {
+
+        font-size: 20px;
+    }
+
+    .judgment-results {
+
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+}
+
+
+/* =================================
+   애니메이션 최소화
+================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .skill-card,
+    .skill-symbol {
+
+        transition: none;
+    }
+}
+
+
+/* =================================
+   체력 다이어그램
+================================= */
+
+/* SVG 원본 도형은 화면에 표시하지 않음 */
+
+.battle-svg-defs {
+
+    position: absolute;
+
+    width: 0;
+    height: 0;
+
+    overflow: hidden;
+}
+
+
+.health-diagram {
+
+    max-width: 560px;
+    margin: 0 auto 32px;
+
+    text-align: center;
+}
+
+
+/* 체력 상태별 행 */
+
+.health-row {
+
+    display: grid;
+
+    grid-template-columns:
+        90px minmax(0, 1fr) 50px;
+
+    align-items: center;
+
+    gap: 16px;
+
+    padding: 10px 0;
+}
+
+.health-label {
+
+    font-size: 18px;
+
+    text-align: left;
+    color: var(--color-secondary);
+}
+
+.health-count {
+
+    font-family: var(--font-menu);
+    font-size: 28px;
+
+    color: var(--color-gold-light);
+
+    white-space: nowrap;
+}
+
+
+/* =================================
+   체력 하트
+================================= */
+
+.health-hearts {
+
+    display: flex;
+
+    justify-content: center;
+    align-items: center;
+
+    gap: 12px;
+}
+
+
+/* 기본값: 소진된 체력 */
+
+.hp-heart {
+
+    --heart-fill: #1b222b;
+    --heart-border: #55534e;
+    --heart-diamond: #41434a;
+
+    display: block;
+
+    width: 48px;
+    max-width: 100%;
+    height: auto;
+
+    min-width: 0;
+
+    aspect-ratio: 1 / 1;
+}
+
+
+/* 활성 상태: 적색 하트와 금색 문양 */
+
+.hp-full {
+
+    --heart-fill: #783b35;
+    --heart-border: #c9ab7c;
+    --heart-diamond: #dfc49b;
+}
+
+
+/* 행동 불능 상태 */
+
+.health-disabled .health-label,
+.health-disabled .health-count {
+
+    color: #b48076;
+}
+
+
+/* =================================
+   전투 다이어그램
+================================= */
+
+.battle-diagram {
+
+    margin-top: 32px;
+    padding-top: 24px;
+
+    border-top: 1px solid var(--color-gold-line);
+
+    text-align: center;
+}
+
+
+/* 공격 및 치료 카드 */
+
+.battle-actions {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    gap: 16px;
+
+    margin-top: 24px;
+}
+
+.battle-action {
+
+    display: flex;
+
+    flex-direction: column;
+    align-items: center;
+
+    gap: 8px;
+
+    min-width: 0;
+
+    padding: 24px 12px;
+
+    border: 1px solid;
+    border-radius: 4px;
+}
+
+
+/* 공격 카드 */
+
+.battle-attack {
+
+    border-color: rgba(180, 128, 118, 0.4);
+
+    background-color: rgba(120, 59, 53, 0.10);
+}
+
+
+/* 치료 카드 */
+
+.battle-heal {
+
+    border-color: rgba(145, 165, 141, 0.4);
+
+    background-color: rgba(145, 165, 141, 0.05);
+}
+
+
+/* 행동 명칭 */
+
+.battle-action h4 {
+
+    width: 80%;
+
+    margin: 4px 0;
+    padding-bottom: 12px;
+
+    border-bottom: 1px solid var(--color-gold-line);
+
+    font-family: var(--font-menu);
+    font-size: 30px;
+    font-weight: normal;
+}
+
+.battle-attack h4 {
+
+    color: #c18b80;
+}
+
+.battle-heal h4 {
+
+    color: #a4b8a1;
+}
+
+
+/* 전투 적용 특성 */
+
+.battle-skill {
+
+    font-family: var(--font-menu);
+    font-size: 24px;
+
+    color: var(--color-gold-light);
+}
+
+.battle-description {
+
+    font-size: 15px;
+
+    color: var(--color-secondary);
+
+    word-break: keep-all;
+}
+
+
+/* =================================
+   전투 연결선
+================================= */
+
+.battle-connector {
+
+    display: block;
+
+    width: 100%;
+    height: 60px;
+
+    color: var(--color-gold);
+}
+
+
+/* =================================
+   전투 판정식
+================================= */
+
+.battle-formula {
+
+    display: flex;
+
+    flex-direction: column;
+    align-items: center;
+
+    gap: 4px;
+}
+
+.system-page .battle-formula strong {
+
+    font-family: var(--font-menu);
+    font-size: 32px;
+
+    color: var(--color-gold-light);
+}
+
+.battle-formula span {
+
+    font-size: 14px;
+
+    color: var(--color-secondary);
+}
+
+
+/* =================================
+   전투 판정 결과
+================================= */
+
+.battle-results {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    gap: 12px;
+}
+
+.battle-fail {
+
+    color: #b48076;
+}
+
+.battle-success {
+
+    color: var(--color-gold-light);
+}
+
+
+/* =================================
+   체력과 전투 하단 여백 정리
+================================= */
+
+.system-page #battle {
+
+    padding-bottom: 20px;
+    margin-bottom: 32px;
+}
+
+
+/* =================================
+   모바일 반응형
+================================= */
+
+@media (max-width: 767px) {
+
+    .health-row {
+
+        grid-template-columns:
+            65px minmax(0, 1fr) 36px;
+
+        gap: 6px;
+    }
+
+    .health-label {
+
+        font-size: 15px;
+    }
+
+    .health-hearts {
+
+        gap: 6px;
+    }
+
+    .hp-heart {
+
+        width: 36px;
+    }
+
+    .health-count {
+
+        font-size: 20px;
+    }
+
+    .battle-actions {
+
+        gap: 10px;
+    }
+
+    .battle-action {
+
+        padding: 16px 8px;
+    }
+
+    .battle-action h4 {
+
+        font-size: 25px;
+    }
+
+    .battle-skill {
+
+        font-size: 19px;
+    }
+
+    .system-page .battle-formula strong {
+
+        font-size: 24px;
+    }
+}
+
+/* =================================
+   행동 불능 상태 강조
+================================= */
+
+.health-row {
+
+    grid-template-columns:
+        120px minmax(0, 1fr) 60px;
+}
+
+.health-label {
+
+    display: flex;
+    align-items: center;
+
+    gap: 6px;
+
+    color: var(--color-text);
+}
+
+.health-disabled {
+
+    background-color: rgba(120, 59, 53, 0.12);
+
+    border-radius: 4px;
+}
+
+.health-disabled .health-label,
+.health-disabled .health-count {
+
+    color: #d49a8f;
+    font-weight: 600;
+}
+
+/* 경고 픽토그램 */
+
+.health-warning {
+
+    width: 20px;
+    height: 20px;
+
+    flex-shrink: 0;
+}
+
+.health-diagram .skill-note {
+
+    font-size: 16px;
+}
+
+
+/* =================================
+   전투 성공 및 실패 강조
+================================= */
+
+.battle-fail {
+
+    color: #d49a8f;
+
+    background-color: rgba(120, 59, 53, 0.14);
+
+    border-color: #b48076;
+}
+
+.battle-success {
+
+    color: #a8c7a5;
+
+    background-color: rgba(100, 134, 106, 0.12);
+
+    border-color: #819f85;
+}
+
+/* 판정 기준 숫자 */
+
+.system-page .battle-results strong {
+
+    font-size: 32px;
+}
+
+/* 성공 및 실패 명칭 */
+
+.battle-results .battle-outcome {
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 8px;
+
+    font-family: var(--font-menu);
+    font-size: 26px;
+
+    color: inherit;
+}
+
+.battle-outcome span {
+
+    font-family: var(--font-body);
+    font-size: 20px;
+
+    color: inherit;
+}
+
+
+/* =================================
+   모바일 반응형
+================================= */
+
+@media (max-width: 767px) {
+
+    .health-row {
+
+        grid-template-columns:
+            85px minmax(0, 1fr) 42px;
+
+        gap: 6px;
+    }
+
+    .health-label {
+
+        gap: 4px;
+    }
+
+    .health-warning {
+
+        width: 15px;
+        height: 15px;
+    }
+
+    .health-diagram .skill-note {
+
+        font-size: 14px;
+    }
+
+    .system-page .battle-results strong {
+
+        font-size: 26px;
+    }
+
+    .battle-results .battle-outcome {
+
+        font-size: 23px;
+    }
+}
+
+
+/* =================================
+   조사 구역 예시 지도
+================================= */
+
+.investigation-map {
+
+    margin: 24px 0 32px;
+}
+
+
+/* 지도 위 장소 명칭의 위치 기준점 */
+
+.investigation-map-area {
+
+    position: relative;
+
+    width: 100%;
+
+    overflow: hidden;
+
+    border-radius: 4px;
+}
+
+
+/* 지도 이미지 */
+
+.investigation-map-area img {
+
+    display: block;
+
+    width: 100%;
+    height: auto;
+}
+
+
+/* =================================
+   지도 위 장소 명칭
+================================= */
+
+.map-label {
+
+    position: absolute;
+
+    left: var(--x);
+    top: var(--y);
+
+    transform: translate(-50%, -50%);
+
+    padding: 4px 14px;
+
+    background-color: rgba(13, 17, 24, 0.92);
+
+    border: 1px solid var(--color-gold);
+    border-radius: 2px;
+
+    font-family: var(--font-menu);
+    font-size: 23px;
+    line-height: 1.4;
+
+    color: var(--color-text);
+
+    white-space: nowrap;
+
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+}
+
+
+/* =================================
+   지도 하단 설명
+================================= */
+
+.investigation-map figcaption {
+
+    display: flex;
+
+    flex-direction: column;
+    align-items: center;
+
+    gap: 4px;
+
+    margin-top: 14px;
+
+    font-family: var(--font-menu);
+    font-size: 23px;
+
+    color: var(--color-gold-light);
+
+    text-align: center;
+}
+
+.investigation-map figcaption span {
+
+    font-family: var(--font-body);
+    font-size: 14px;
+
+    color: var(--color-secondary);
+}
+
+
+/* =================================
+   모바일 지도
+================================= */
+
+@media (max-width: 767px) {
+
+    .map-label {
+
+        font-size: 15px;
+
+        padding: 2px 7px;
+    }
+
+    .investigation-map figcaption {
+
+        font-size: 20px;
+    }
+
+    .investigation-map figcaption span {
+
+        font-size: 13px;
+    }
+}
+
+
+
+/* =================================
+   민심과 경계 카드
+================================= */
+
+.reputation-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    gap: 28px;
+
+    max-width: 560px;
+
+    margin: 28px auto 32px;
+}
+
+
+/* 개별 카드 */
+
+.reputation-card {
+
+    min-width: 0;
+
+    text-align: center;
+}
+
+
+/* =================================
+   민심과 경계 삽화
+================================= */
+
+.reputation-image {
+
+    display: block;
+
+    width: 100%;
+    height: auto;
+
+    aspect-ratio: 1 / 2;
+
+    object-fit: cover;
+    object-position: center 75%;
+
+    border: 1px solid var(--color-gold-line);
+    border-radius: 4px;
+
+    transition:
+        filter 0.4s ease,
+        border-color 0.4s ease;
+}
+
+.reputation-card:hover .reputation-image {
+
+    filter: brightness(1.15);
+
+    border-color: var(--color-gold);
+}
+
+
+/* =================================
+   카드 명칭 및 설명
+================================= */
+
+.reputation-name {
+
+    margin: 16px 0 0;
+
+    font-family: var(--font-menu);
+    font-size: 32px;
+    font-weight: normal;
+
+    color: var(--color-text);
+}
+
+.reputation-hanja {
+
+    display: block;
+
+    font-family: serif;
+    font-size: 18px;
+
+    letter-spacing: 4px;
+
+    color: var(--color-gold);
+}
+
+.reputation-description {
+
+    margin-top: 12px;
+
+    font-size: 17px;
+    line-height: 1.7;
+
+    color: var(--color-paper);
+
+    word-break: keep-all;
+}
+
+
+/* =================================
+   모바일 반응형
+================================= */
+
+@media (max-width: 767px) {
+
+    .reputation-grid {
+
+        gap: 12px;
+    }
+
+    .reputation-name {
+
+        font-size: 26px;
+    }
+
+    .reputation-hanja {
+
+        font-size: 15px;
+    }
+
+    .reputation-description {
+
+        font-size: 15px;
+    }
+}
+
+
+/* 애니메이션 최소화 */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .reputation-image {
+
+        transition: none;
+    }
+}
+
+
+/* =================================
+   디스코드 가입 안내
+================================= */
+
+.discord-guide {
+
+    display: flex;
+
+    flex-direction: column;
+    align-items: center;
+
+    gap: 12px;
+
+    margin: 32px auto;
+    padding: 24px 12px;
+
+    text-align: center;
+}
+
+
+/* 디스코드 로고 */
+
+.discord-logo {
+
+    display: block;
+
+    width: 80px;
+    height: auto;
+
+    opacity: 0.9;
+}
+
+
+/* 디스코드 명칭 */
+
+.discord-title {
+
+    font-family: var(--font-body);
+    font-size: 28px;
+    font-weight: 600;
+
+    letter-spacing: 1px;
+
+    color: var(--color-text);
+}
+
+
+/* 안내 문구 */
+
+.discord-description {
+
+    font-size: 16px;
+    line-height: 1.8;
+
+    color: var(--color-secondary);
+
+    word-break: keep-all;
+}
+
+
+/* =================================
+   디스코드 가입 버튼
+================================= */
+
+.discord-link {
+
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 24px;
+
+    margin-top: 8px;
+    padding: 10px 28px;
+
+    border: 1px solid var(--color-gold);
+    border-radius: 3px;
+
+    font-size: 17px;
+
+    color: var(--color-gold-light);
+
+    transition:
+        background-color 0.3s ease,
+        border-color 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.discord-link:hover,
+.discord-link:focus-visible {
+
+    background-color: rgba(182, 154, 112, 0.08);
+
+    border-color: var(--color-gold-light);
+
+    box-shadow: 0 0 16px rgba(182, 154, 112, 0.12);
+}
+
+
+/* =================================
+   모바일 반응형
+================================= */
+
+@media (max-width: 767px) {
+
+    .discord-guide {
+
+        padding: 20px 0;
+    }
+
+    .discord-logo {
+
+        width: 65px;
+    }
+
+    .discord-title {
+
+        font-size: 24px;
+    }
+
+    .discord-description {
+
+        font-size: 14px;
+    }
+
+    .discord-link {
+
+        font-size: 15px;
+    }
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+
+    .discord-link {
 
         transition: none;
     }

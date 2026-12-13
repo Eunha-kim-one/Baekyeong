@@ -112,3 +112,34 @@ a:focus-visible {
     outline: 1px solid var(--color-text);
     outline-offset: 6px;
 }
+
+/* =================================
+   AI 생성 이미지 출처 표기
+================================= */
+
+.ai-credit {
+
+    padding: 24px 16px;
+
+    text-align: center;
+
+    font-family: var(--font-body);
+    font-size: 12px;
+    line-height: 1.8;
+
+    color: var(--color-secondary);
+
+    word-break: keep-all;
+}
+
+.ai-credit span {
+
+    letter-spacing: 1px;
+}
+
+.ai-credit p {
+
+    margin-top: 4px;
+
+    font-size: 11px;
+}
