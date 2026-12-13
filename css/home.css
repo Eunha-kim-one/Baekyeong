@@ -615,6 +615,8 @@ body .header .gnb-link[aria-current="page"]::after {
 
 .hero-divider {
 
+    position: relative;
+
     width: min(280px, 65vw);
     height: 1px;
 
@@ -626,6 +628,24 @@ body .header .gnb-link[aria-current="page"]::after {
         var(--color-gold),
         transparent
     );
+}
+
+.hero-divider::after {
+
+    content: "";
+    position: absolute;
+
+    top: 50%;
+    left: 50%;
+
+    width: 5px;
+    height: 5px;
+
+    background-color: var(--color-gold-light);
+
+    transform: translate(-50%, -50%) rotate(45deg);
+
+    box-shadow: 0 0 12px var(--color-gold);
 }
 
 .hero-caption {
@@ -667,6 +687,11 @@ body .header .gnb-link[aria-current="page"]::after {
         background-color 0.4s ease,
         box-shadow 0.4s ease,
         color 0.4s ease;
+
+    position: relative;
+    letter-spacing: 2px;
+    border: 1px solid var(--color-gold-line);
+    border-radius: 2px;
 }
 
 .hero-enter:hover,
@@ -680,7 +705,37 @@ body .header .gnb-link[aria-current="page"]::after {
         rgba(182, 154, 112, 0.2);
 }
 
+.hero-enter::before,
+    .hero-enter::after {
 
+        content: "";
+
+        position: absolute;
+
+        width: 12px;
+        height: 12px;
+
+        pointer-events: none;
+    }
+
+    .hero-enter::before {
+
+        top: -1px;
+        left: -1px;
+
+        border-top: 2px solid var(--color-gold-light);
+        border-left: 2px solid var(--color-gold-light);
+    }
+
+    .hero-enter::after {
+
+        bottom: -1px;
+        right: -1px;
+
+        border-bottom: 2px solid var(--color-gold-light);
+        border-right: 2px solid var(--color-gold-light);
+    }
+    
 /* =================================
    메인페이지 운문 레이어
 ================================= */
@@ -708,23 +763,45 @@ body .header .gnb-link[aria-current="page"]::after {
 
 .hero-cloud-left {
 
-    left: -6vw;
-    top: 12%;
+    left: -3vw;
+    top: 14%;
+
+    width: clamp(220px, 30vw, 500px);
+
+    opacity: 0.65;
 
     animation:
-        hero-cloud-float 12s ease-in-out infinite;
+        hero-cloud-float 14s ease-in-out infinite;
 }
 
 .hero-cloud-right {
 
-    right: -6vw;
-    bottom: 12%;
+    right: -4vw;
+    bottom: 5%;
+
+    width: clamp(280px, 38vw, 650px);
+
+    opacity: 0.8;
 
     animation:
-        hero-cloud-float 16s ease-in-out
+        hero-cloud-float 19s ease-in-out
         infinite reverse;
 }
 
+/* 멀리 있는 운문 */
+
+.hero-cloud-distant {
+
+    right: 7%;
+    top: 17%;
+
+    width: clamp(120px, 17vw, 280px);
+
+    opacity: 0.23;
+
+    animation:
+        hero-cloud-float 25s ease-in-out infinite;
+}
 
 /* =================================
    운문의 독립적인 부유 효과
@@ -816,7 +893,13 @@ body .header .gnb-link[aria-current="page"]::after {
 
         font-size: 20px;
         padding: 10px 28px;
+        position: relative;
+        letter-spacing: 2px;
+        border-color: var(--color-gold-line);
+        border-radius: 2px;
     }
+
+    
 
     .hero-cloud {
 
@@ -854,4 +937,36 @@ body .header .gnb-link[aria-current="page"]::after {
 
         transition: none;
     }
+}
+
+.hero-kicker {
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 24px;
+    margin-bottom: 16px;
+
+    font-family: var(--font-menu);
+    font-size: clamp(19px, 2vw, 28px);
+    letter-spacing: 8px;
+
+    color: var(--color-gold-light);
+}
+
+.hero-kicker::before,
+.hero-kicker::after {
+
+    content: "";
+
+    width: clamp(24px, 5vw, 90px);
+    height: 1px;
+
+    background: linear-gradient(
+        to right,
+        transparent,
+        var(--color-gold),
+        transparent
+    );
 }
