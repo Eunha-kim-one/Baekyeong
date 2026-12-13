@@ -1,0 +1,24 @@
+/* 조력자 목록 및 상세: 기존 공통 스타일에 추가되는 페이지 전용 CSS */
+.npc-page .npc-main { max-width: 1000px; }
+.npc-page .npc-title { width: min(300px, 78%); margin: 0 auto; }
+.npc-page .npc-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(24px,7vw,90px); margin:50px auto; max-width:800px; }
+.npc-page .npc-card { text-align:center; min-width:0; }
+.npc-page .npc-portrait { position:relative; width:min(100%,300px); aspect-ratio:1; margin:auto; isolation:isolate; }
+.npc-page .npc-face { position:absolute; inset:5.7%; border-radius:50%; overflow:hidden; background:rgba(13,17,24,.8); }
+.npc-page .npc-face img { width:100%; height:100%; object-fit:cover; }
+.npc-page .npc-ring { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; }
+.npc-page .npc-portrait-link { display:block; position:absolute; inset:0; border-radius:50%; z-index:1; transition:box-shadow .25s; }
+.npc-page .npc-portrait-link:hover,.npc-page .npc-portrait-link:focus-visible { box-shadow:0 0 25px #b69a7040; }
+.npc-page .npc-add { position:absolute; z-index:2; left:50%; top:50%; transform:translate(-50%,-50%); width:54px; height:54px; border:1px solid var(--color-gold); border-radius:50%; background:#151d28e6; color:var(--color-gold-light); font:32px var(--font-ui); cursor:pointer; }
+.npc-page .npc-name { margin:20px 0 12px; font:normal 28px var(--font-menu); }
+.npc-page .npc-profile-link,.npc-page .npc-export { display:inline-block; padding:8px 18px; border:1px solid var(--color-gold-line); background:rgba(13,17,24,.7); color:var(--color-paper); font:14px var(--font-ui); cursor:pointer; margin:4px; }
+.npc-page .npc-profile-link:hover,.npc-page .npc-export:hover { border-color:var(--color-gold); color:var(--color-gold-light); }
+.npc-page .npc-note { text-align:center; color:var(--color-secondary); font:13px/1.7 var(--font-body); }
+.npc-page .npc-back { color:var(--color-secondary); font-size:14px; }
+.npc-page .npc-detail-head { display:grid; grid-template-columns:minmax(0,300px) minmax(0,1fr); gap:36px; align-items:center; margin:35px auto; }
+.npc-page .npc-detail-body { background:var(--color-panel); padding:clamp(20px,4vw,40px); }
+.npc-page .npc-detail-body h2 { font:normal 24px var(--font-menu); margin:22px 0 8px; color:var(--color-gold-light); }
+.npc-page .npc-detail-body p { white-space:pre-wrap; overflow-wrap:anywhere; line-height:1.9; }
+.npc-page [hidden] { display:none!important; }
+@media (min-width:768px) and (max-width:1200px) { .gnb-list { gap:clamp(8px,1.3vw,16px); } .gnb-link { width:clamp(70px,8.5vw,100px); } }
+@media(max-width:600px) { .npc-page .npc-grid,.npc-page .npc-detail-head { grid-template-columns:1fr; gap:40px; } .npc-page .npc-detail-head { text-align:center; } .npc-page .npc-portrait { width:min(100%,240px); } }
