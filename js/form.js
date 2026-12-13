@@ -41,11 +41,12 @@ const FONT = '"GabiaCheongyeon", serif';
 const HANJA_FONT = '"Yuji Boku", "GabiaCheongyeon", serif';
 
 canvas.width = W;
-canvas.height = 750;
+canvas.height = 800;
 
 let portrait = null;
 let background = null;
 let logo = null;
+let blossom = null;
 
 let zoom = 1;
 let offsetX = 0;
@@ -61,7 +62,7 @@ let validSize = false;
 let fontReady = false;
 let fileError = "";
 let renderError = "";
-console.info("백영 form.js — 20261213-r7");
+console.info("백영 form.js — 20261213-r8");
 let loadId = 0;
 // 선택된 사진과 실제 적용된 사진을 분리합니다.
 let pendingPhoto = null;
@@ -464,55 +465,39 @@ function renderFrame() {
     ctx.fillRect(820, 0, W - 820, H);
 
 
-    // 한글 성명
+    // 우측 상단 벚꽃 장식: PNG에 함께 합성. 기존 달과 위치를 맞춘다.
+    if (blossom) {
+        ctx.save();
+        ctx.globalAlpha = 0.78;
+        const width = 500;
+        ctx.drawImage(blossom, 1095, 0, width,
+            width * blossom.height / blossom.width);
+        ctx.restore();
+    }
 
+    // 세로 조판: 세 열의 중심을 하나로 맞춘다.
+    const infoCenterY = 420;
     ctx.fillStyle = "#e4dfd4";
 
     drawVertical(
         nameInput.value.trim() || "성명",
-        1030,
-        310,
-        155,
-        440,
-        FONT
+        1045, infoCenterY, 155, 420, FONT
     );
-
-
-    // 한자 성명
-
-    ctx.fillStyle = "#e4dfd4";
 
     drawVertical(
         hanjaInput.value.trim() || "姓名",
-        1190,
-        310,
-        52,
-        300,
-        HANJA_FONT
+        1190, infoCenterY, 52, 300, HANJA_FONT
     );
 
-    // 캐릭터 한마디
-
-    drawQuote(quoteInput?.value || "");
-
-    // 성별과 신장
-
-    const gender = genderInput.value || "男 · 女";
-
+    const gender = genderInput.value || "男·女";
     const height = convertHeight(Number(heightInput.value));
-
-    ctx.fillStyle = "#e4dfd4";
-
-    ctx.font = `48px ${HANJA_FONT}`;
-    ctx.textAlign = "center";
-    ctx.textBaseline = "middle";
-
-    ctx.fillText(
-        `${gender}  ·  ${height}`,
-        1390,
-        510,
-        300
+    drawVertical(
+        `${gender}·${height}`,
+        1300, infoCenterY, 39, 260, HANJA_FONT
     );
+
+    // 한마디만 가로쓰기, 이름 아래 전용 영역에 배치.
+    drawQuote(quoteInput?.value || "");
 
     updateStatus();
 }
@@ -526,9 +511,9 @@ function drawQuote(text) {
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
 
-    const maxWidth = 520;
-    const maxHeight = 140;
-    const centerY = 625;
+    const maxWidth = 550;
+    const maxHeight = 115;
+    const centerY = 705;
     const content = `“${text}”`;
     let size = 32;
     let lines;
@@ -567,12 +552,7 @@ function drawQuote(text) {
 
     const startY = centerY - (lines.length - 1) * lineHeight / 2;
     lines.forEach((value, index) => {
-        ctx.fillText(
-            value, 
-            1270, 
-            startY + index * lineHeight, 
-            maxWidth
-        );
+        ctx.fillText(value, 1260, startY + index * lineHeight, maxWidth);
     });
     ctx.restore();
 }
@@ -947,7 +927,9 @@ async function init() {
         loadInkMask(),
 
         document.fonts.load('52px "Yuji Boku"',
-            "姓名男女一二三四五六七八九十零〇尺寸")
+            "姓名男女一二三四五六七八九十零〇尺寸"),
+
+        loadImage("assets/images/form/blossom-overlay.png")
 
     ]);
 
@@ -976,6 +958,12 @@ async function init() {
             "먹 마스크 로드 실패",
             results[3].reason
         );
+    }
+
+    if (results[5].status === "fulfilled") {
+        blossom = results[5].value;
+    } else {
+        console.warn("벚꽃 장식 로드 실패: 기본 러닝폼은 계속 사용 가능합니다.", results[5].reason);
     }
 
     render();
