@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>조력자 | 조선기담 : 백영</title>
-<link rel="stylesheet" href="css/common.css"><link rel="stylesheet" href="css/home.css"><link rel="stylesheet" href="css/detail.css"><link rel="stylesheet" href="css/npc.css?v=1">
+<link rel="stylesheet" href="css/common.css"><link rel="stylesheet" href="css/home.css"><link rel="stylesheet" href="css/detail.css"><link rel="stylesheet" href="css/npc.css?v=4">
 </head><body class="detail-page npc-page"><header class="header">
 
         <!-- 로고 영역 -->
@@ -117,8 +117,33 @@
         </nav>
 
     </header>
-<main class="detail-main npc-main"><div class="page-heading"><h1><img class="npc-title" src="assets/images/npc/npc-title.png" alt="조력자 (助力者)"></h1></div>
+<main class="detail-main npc-main">
+    <div class="page-heading">
+        <h1><img class="page-title-img" src="assets/images/menu/npc-old-kor.png" alt="助力者"></h1>
+        <p class="page-subtitle">조력자</p>
+    </div>
+<section id="npc-admin" class="npc-admin" hidden aria-label="총괄 관리">
+    <p id="npc-auth-status" class="npc-note" role="status">인증 확인 중…</p>
+    <div class="npc-actions">
+        <button id="npc-login" class="npc-export" type="button" hidden>Google 로그인</button>
+        <button id="npc-logout" class="npc-export" type="button" hidden>로그아웃</button>
+        <button id="npc-reload" class="npc-export" type="button" hidden>새로 불러오기</button>
+        <a class="npc-export" href="npc.html">일반 열람 화면</a>
+    </div>
+</section>
+<p id="npc-load-status" class="npc-note" role="status">조력자 정보를 불러오는 중입니다.</p>
 <div id="npc-grid" class="npc-grid"></div>
-<p id="npc-edit-notice" class="npc-note" hidden>로컬 이미지 준비 모드입니다. 사진을 선택해 저장한 후 지정된 파일명으로 Git에 반영해야 다른 방문자에게 공개됩니다.</p></main>
+<dialog id="npc-crop-dialog" class="npc-crop-dialog" aria-labelledby="npc-crop-title">
+    <h2 id="npc-crop-title">인장 이미지 편집</h2>
+    <canvas id="npc-crop-canvas" width="800" height="800" aria-label="이미지 크롭 미리보기"></canvas>
+    <p class="npc-note">이미지를 드래그하여 위치를 조정하세요.</p>
+    <label class="npc-crop-range">확대 <input id="npc-crop-zoom" type="range" min="1" max="4" step="0.01" value="1"></label>
+    <div class="npc-actions">
+        <button id="npc-crop-reset" class="npc-export" type="button">위치 초기화</button>
+        <button id="npc-crop-cancel" class="npc-export" type="button">취소</button>
+        <button id="npc-crop-apply" class="npc-export" type="button">이미지 적용</button>
+    </div>
+    <p id="npc-crop-status" class="npc-note" role="status"></p>
+</dialog></main>
 <footer class="ai-credit"><span>AI Illustration · OpenAI ChatGPT</span><p>본 사이트의 일부 삽화 및 장식 이미지는 AI를 활용하여 제작되었습니다.</p></footer>
-<script src="js/npc.js?v=2" defer></script></body></html>
+<script type="module" src="js/npc.js?v=4"></script></body></html>
