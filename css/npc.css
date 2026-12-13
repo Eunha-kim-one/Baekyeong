@@ -126,3 +126,31 @@
 .npc-page #npc-crop-canvas:active { cursor: grabbing; }
 .npc-page .npc-crop-range { display: flex; gap: 12px; align-items: center; justify-content: center; margin: 16px 0; font: 14px var(--font-ui); }
 .npc-page .npc-crop-range input { width: min(70%, 240px); accent-color: #b69a70; }
+
+/* 일반 열람 화면 하단의 관리자 진입 링크 */
+.npc-page .npc-admin-entry {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    min-height: 32px;
+    margin-top: 6px;
+    padding: 2px 10px;
+    color: var(--color-secondary, #a3a3a3);
+    font: 12px/1.5 var(--font-ui, sans-serif);
+    text-decoration: none;
+    opacity: .8;
+}
+.npc-page .npc-admin-entry:hover,
+.npc-page .npc-admin-entry:focus-visible {
+    opacity: 1;
+    color: var(--color-gold-light);
+}
+.npc-page .npc-admin-entry:focus-visible {
+    outline: 1px solid currentColor;
+    outline-offset: 2px;
+}
+/* 기존 JS가 관리 패널을 표시하면 진입 링크는 숨긴다. */
+.npc-page:has(#npc-admin:not([hidden])) .npc-admin-entry {
+    display: none;
+}
