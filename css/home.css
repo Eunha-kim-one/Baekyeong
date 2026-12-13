@@ -596,6 +596,8 @@ body .header .gnb-link[aria-current="page"]::after {
 .hero-title {
 
     width: clamp(200px, 27vw, 410px);
+    margin-top: -30px;
+    margin-bottom: -30px;
 
     filter: drop-shadow(
         0 0 28px rgba(223, 196, 155, 0.18)
@@ -670,7 +672,7 @@ body .header .gnb-link[aria-current="page"]::after {
 
     gap: 16px;
 
-    margin-top: 36px;
+    margin-top: 24px;
     padding: 12px 36px;
 
     border: 1px solid var(--color-gold);
@@ -735,7 +737,7 @@ body .header .gnb-link[aria-current="page"]::after {
         border-bottom: 2px solid var(--color-gold-light);
         border-right: 2px solid var(--color-gold-light);
     }
-    
+
 /* =================================
    메인페이지 운문 레이어
 ================================= */
@@ -822,45 +824,116 @@ body .header .gnb-link[aria-current="page"]::after {
 
 
 /* =================================
-   안개 레이어
+   산수화 안개 레이어
 ================================= */
 
 .hero-mist {
 
     position: absolute;
-    inset: 35% -15% -15%;
+    inset: 15% -20% -10%;
 
     background:
         radial-gradient(
-            ellipse at 20% 70%,
-            rgba(151, 167, 183, 0.15),
-            transparent 60%
+            ellipse at 20% 65%,
+            rgba(164, 180, 191, 0.18),
+            transparent 45%
         ),
         radial-gradient(
-            ellipse at 80% 55%,
-            rgba(151, 167, 183, 0.12),
-            transparent 60%
+            ellipse at 80% 85%,
+            rgba(164, 180, 191, 0.15),
+            transparent 50%
+        ),
+        radial-gradient(
+            ellipse at 50% 95%,
+            rgba(185, 195, 204, 0.12),
+            transparent 55%
         );
 
+    filter: blur(22px);
+
     animation:
-        hero-mist-flow 24s ease-in-out infinite;
+        hero-mist-flow 22s ease-in-out infinite;
 }
 
 @keyframes hero-mist-flow {
 
     0%, 100% {
-
-        transform: translateX(-3%);
+        transform: translate3d(-4%, 0, 0);
         opacity: 0.5;
     }
 
     50% {
-
-        transform: translateX(3%);
-        opacity: 0.85;
+        transform: translate3d(4%, -3%, 0);
+        opacity: 0.9;
     }
 }
 
+/* =================================
+   금빛 입자 공통 레이어
+================================= */
+
+.hero-decor::before,
+.hero-decor::after {
+
+    content: "";
+
+    position: absolute;
+    inset: 0;
+
+    pointer-events: none;
+}
+
+
+/* 가까운 금빛 입자 */
+
+.hero-decor::before {
+
+    background:
+        radial-gradient(circle at 12% 65%, #dfc49b 0, transparent 3px),
+        radial-gradient(circle at 25% 35%, #dfc49b 0, transparent 2px),
+        radial-gradient(circle at 38% 82%, #dfc49b 0, transparent 3px),
+        radial-gradient(circle at 65% 72%, #dfc49b 0, transparent 2px),
+        radial-gradient(circle at 78% 38%, #dfc49b 0, transparent 3px),
+        radial-gradient(circle at 91% 85%, #dfc49b 0, transparent 2px);
+
+    animation:
+        hero-dust-float 12s ease-in-out infinite;
+}
+
+
+/* 멀리 있는 작은 입자 */
+
+.hero-decor::after {
+
+    background:
+        radial-gradient(circle at 8% 42%, #b69a70 0, transparent 2px),
+        radial-gradient(circle at 19% 87%, #b69a70 0, transparent 2px),
+        radial-gradient(circle at 32% 58%, #b69a70 0, transparent 2px),
+        radial-gradient(circle at 48% 25%, #b69a70 0, transparent 2px),
+        radial-gradient(circle at 59% 90%, #b69a70 0, transparent 2px),
+        radial-gradient(circle at 72% 52%, #b69a70 0, transparent 2px),
+        radial-gradient(circle at 85% 23%, #b69a70 0, transparent 2px),
+        radial-gradient(circle at 95% 70%, #b69a70 0, transparent 2px);
+
+    animation:
+        hero-dust-float 19s ease-in-out infinite reverse;
+}
+
+
+/* 입자 이동 및 밝기 변화 */
+
+@keyframes hero-dust-float {
+
+    0%, 100% {
+        transform: translate3d(0, 0, 0);
+        opacity: 0.2;
+    }
+
+    50% {
+        transform: translate3d(15px, -35px, 0);
+        opacity: 0.8;
+    }
+}
 
 /* =================================
    모바일 반응형
@@ -928,7 +1001,9 @@ body .header .gnb-link[aria-current="page"]::after {
 @media (prefers-reduced-motion: reduce) {
 
     .hero-cloud,
-    .hero-mist {
+    .hero-mist,
+    .hero-decor::before,
+    .hero-decor::after {
 
         animation: none;
     }
@@ -969,4 +1044,65 @@ body .header .gnb-link[aria-current="page"]::after {
         var(--color-gold),
         transparent
     );
+}
+
+/* =================================
+   메인 타이틀 순차 등장
+================================= */
+
+@keyframes hero-reveal {
+
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* 조선기담 */
+
+.hero-kicker {
+    animation: hero-reveal 0.9s ease-out 0.1s backwards;
+}
+
+/* 백영 붓글씨 */
+
+.hero-title {
+    animation: hero-reveal 1.3s ease-out 0.3s backwards;
+}
+
+/* 금빛 구분선 */
+
+.hero-divider {
+    animation: hero-reveal 1s ease-out 0.7s backwards;
+}
+
+/* 하단 문구 */
+
+.hero-caption {
+    animation: hero-reveal 1s ease-out 0.85s backwards;
+}
+
+/* 세계관 진입 버튼 */
+
+.hero-enter {
+    animation: hero-reveal 0.8s ease-out 1.15s backwards;
+}
+
+
+/* 모션 최소화 */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .hero-kicker,
+    .hero-title,
+    .hero-divider,
+    .hero-caption,
+    .hero-enter {
+        animation: none;
+    }
 }
