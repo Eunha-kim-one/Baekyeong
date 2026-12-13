@@ -6,6 +6,8 @@
 
 @import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css');
 
+@import url('https://fonts.googleapis.com/css2?family=Yuji+Boku&display=swap');
+
 /* 메뉴 전용 가비아 청연체 웹폰트 불러오기 */
 @font-face {
     font-family: "GabiaCheongyeon";
@@ -142,4 +144,318 @@ a:focus-visible {
     margin-top: 4px;
 
     font-size: 11px;
+}
+
+
+/* =================================
+   러닝폼 생성기
+================================= */
+
+.running-page {
+
+    background: #0d1118;
+
+    font-family: var(--font-body);
+    color: #e4dfd4;
+}
+
+.running-main {
+
+    max-width: 1440px;
+
+    margin: 0 auto;
+    padding: 32px;
+}
+
+.running-back {
+
+    font-size: 18px;
+    color: #a9abb1;
+}
+
+.running-heading {
+
+    margin: 32px auto 48px;
+
+    text-align: center;
+}
+
+.running-heading img {
+
+    width: 200px;
+    margin: 0 auto 20px;
+}
+
+.running-heading h1 {
+
+    font-size: 38px;
+    font-weight: normal;
+}
+
+.running-heading p {
+
+    margin-top: 12px;
+
+    color: #a9abb1;
+    font-size: 19px;
+}
+
+
+/* 편집기 좌우 배치 */
+
+.running-editor {
+
+    display: grid;
+
+    grid-template-columns: 280px minmax(0, 1fr);
+
+    align-items: start;
+    gap: 40px;
+}
+
+
+/* 입력 영역 */
+
+.running-controls {
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 10px;
+}
+
+.running-controls label {
+
+    margin-top: 12px;
+    font-size: 21px;
+}
+
+.running-page input,
+.running-page select,
+.running-page button {
+
+    font-family: inherit;
+    font-size: 18px;
+}
+
+.running-controls input,
+.running-controls select {
+
+    width: 100%;
+    min-width: 0;
+
+    padding: 12px;
+
+    color: #e4dfd4;
+    background: #181f2a;
+
+    border: 1px solid #424955;
+    border-radius: 4px;
+}
+
+.running-controls input[type="range"] {
+
+    padding: 0;
+    accent-color: #9ca6b5;
+}
+
+.running-hint {
+
+    font-size: 16px;
+    color: #a9abb1;
+}
+
+
+/* 합성 이미지 미리보기 */
+
+.running-preview {
+
+    min-width: 0;
+    text-align: center;
+}
+
+.running-preview h2 {
+
+    margin-bottom: 16px;
+    font-size: 24px;
+    font-weight: normal;
+}
+
+#running-canvas {
+
+    display: block;
+
+    width: 100%;
+    height: auto;
+
+    aspect-ratio: 1600 / 750;
+
+    background: #151c27;
+
+    cursor: grab;
+    touch-action: none;
+}
+
+#running-canvas:active {
+
+    cursor: grabbing;
+}
+
+#running-status {
+
+    min-height: 28px;
+    margin-top: 12px;
+
+    color: #b5ac9e;
+}
+
+
+/* 저장 버튼 */
+
+#save-image {
+
+    width: 100%;
+    margin: 12px 0;
+
+    padding: 14px;
+
+    color: #e4dfd4;
+    background: #222d3c;
+
+    border: 1px solid #647184;
+    border-radius: 4px;
+
+    cursor: pointer;
+}
+
+#save-image:disabled {
+
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+
+/* 모바일 */
+
+@media (max-width: 767px) {
+
+    .running-main {
+
+        padding: 20px;
+    }
+
+    .running-editor {
+
+        grid-template-columns: 1fr;
+
+        gap: 32px;
+    }
+
+    .running-heading h1 {
+
+        font-size: 30px;
+    }
+}
+
+#reset-position,
+#convert-hanja {
+
+    padding: 9px 12px;
+
+    background: #222d3c;
+    color: #e4dfd4;
+
+    border: 1px solid #424955;
+    border-radius: 4px;
+
+    cursor: pointer;
+}
+
+#hanja-candidates {
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 8px;
+}
+
+#hanja-candidates label {
+
+    margin-top: 0;
+}
+
+#hanja-candidates select {
+
+    margin-top: 6px;
+}
+
+/* 인장 선택 및 원본 미리보기 — 러닝폼 페이지 전용 */
+.running-page .portrait-panel[hidden] { display: none; }
+.running-page .portrait-panel { display: grid; gap: 10px; }
+.running-page #portrait-preview { width: 100%; max-height: 250px; object-fit: contain; background: #151c27; border-radius: 4px; }
+.running-page .portrait-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.running-page .portrait-panel button { padding: 9px 12px; background: #222d3c; color: #e4dfd4; border: 1px solid #424955; border-radius: 4px; cursor: pointer; }
+.running-page .portrait-panel button:disabled { opacity: .4; cursor: not-allowed; }
+.running-page #apply-portrait { background: #344252; }
+.running-page #portrait-message:empty { display: none; }
+.running-page #portrait-info { overflow-wrap: anywhere; }
+
+.running-page #portrait-preview[hidden] { display: none; }
+
+/* 러닝폼 편집기 가독성 개선 */
+
+.running-page input,
+.running-page select,
+.running-page textarea,
+.running-page button {
+
+    font-family: var(--font-ui);
+    font-size: 15px;
+}
+
+.running-controls label {
+
+    font-size: 16px;
+    font-weight: 500;
+}
+
+.running-hint {
+
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.running-heading h1 {
+
+    font-size: 30px;
+}
+
+.running-page input::file-selector-button {
+
+    font-family: inherit;
+}
+
+#character-quote {
+
+    width: 100%;
+    padding: 12px;
+
+    background: #181f2a;
+    color: var(--color-text);
+
+    border: 1px solid #424955;
+    border-radius: 4px;
+
+    line-height: 1.7;
+
+    resize: vertical;
+}
+
+@media (min-width: 768px) {
+
+    .running-preview {
+        position: sticky;
+        top: 24px;
+    }
+
 }

@@ -1,0 +1,167 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>러닝폼 생성기 | 조선기담 : 백영</title>
+
+    <link rel="stylesheet" href="css/common.css?v=20261213-r6">
+</head>
+
+<body class="running-page">
+
+    <main class="running-main">
+
+        <a class="running-back" href="index.html">
+            ← 공식 홈페이지
+        </a>
+
+        <header class="running-heading">
+
+            <img
+                src="assets/images/world/흐르는_붓결의_백영_로고.png"
+                alt="조선기담 백영">
+
+            <h1>러닝폼 생성기</h1>
+
+            <p>인장과 인물 정보를 입력하여 러닝폼을 완성하십시오.</p>
+
+        </header>
+
+        <div class="running-editor">
+
+            <!-- 편집 영역 -->
+            <div class="running-controls">
+
+                <label for="portrait">인장</label>
+
+                <input type="file"
+                       id="portrait"
+                       accept="image/*">
+
+                <!-- 선택한 사진을 확인한 뒤 적용합니다. -->
+                <div id="portrait-panel" class="portrait-panel" hidden>
+                    <img id="portrait-preview" alt="선택한 인장 미리보기">
+                    <p id="portrait-info" class="running-hint" aria-live="polite"></p>
+                    <div class="portrait-actions">
+                        <button type="button" id="change-portrait">변경</button>
+                        <button type="button" id="delete-portrait">삭제</button>
+                    </div>
+                    <button type="button" id="apply-portrait" disabled>러닝폼에 적용</button>
+                </div>
+                <p id="portrait-message" class="running-hint" aria-live="polite"></p>
+
+                <label for="zoom">이미지 크기 조절</label>
+
+                <input type="range" id="zoom"
+                    min="0.6" max="2.5"
+                    step="0.01" value="1">
+
+                <label for="position-x">좌우 위치</label>
+
+                <input type="range" id="position-x"
+                    min="-450" max="450"
+                    step="1" value="0">
+
+                <label for="position-y">상하 위치</label>
+
+                <input type="range" id="position-y"
+                    min="-450" max="450"
+                    step="1" value="0">
+
+                <button type="button" id="reset-position">
+                    위치 초기화
+                </button>
+
+                <p class="running-hint">미리보기에서 사진을 마우스 또는 손가락으로 끌어 이동할 수 있습니다.</p>
+
+                <label for="image-blend">이미지 어울림 강도 <span id="image-blend-value">20%</span></label>
+                <input type="range" id="image-blend" min="0" max="100" step="1" value="20">
+                <p class="running-hint">값이 높을수록 사진에 배경색이 어우러집니다.</p>
+
+                <label for="character-quote">한마디</label>
+
+                <textarea
+                    id="character-quote"
+                    maxlength="60"
+                    rows="3"
+                    placeholder="캐릭터의 한마디"
+                ></textarea>
+
+
+                <label for="character-name">성명</label>
+
+                <input type="text"
+                       id="character-name"
+                       maxlength="12"
+                       placeholder="한글 성명">
+
+                <label for="hanja-name">한자 성명</label>
+
+                <input type="text"
+                       id="hanja-name"
+                       maxlength="16"
+                       placeholder="漢字">
+
+                <button type="button" id="convert-hanja">
+                    한자 변환
+                </button>
+
+                <div id="hanja-candidates"></div>
+
+                <p id="hanja-status" class="running-hint"
+                aria-live="polite"></p>
+
+                <label for="gender">성별</label>
+
+                <select id="gender">
+                    <option value="">선택</option>
+                    <option value="男">남성</option>
+                    <option value="女">여성</option>
+                </select>
+
+                <label for="height">신장 (cm)</label>
+
+                <input type="number"
+                       id="height"
+                       min="1"
+                       placeholder="168">
+
+            </div>
+
+            <!-- 실제 합성 이미지 -->
+            <div class="running-preview">
+
+                <h2>미리보기</h2>
+
+                <canvas id="running-canvas"
+                        width="1600"
+                        height="750">
+                </canvas>
+
+                <p id="running-status" aria-live="polite"></p>
+
+                <button id="save-image"
+                        type="button"
+                        disabled>
+                    이미지 저장
+                </button>
+
+                <p class="running-hint">
+                    입력한 정보와 이미지는 서버에 전송되지 않습니다.
+                </p>
+
+            </div>
+
+        </div>
+
+    </main>
+
+    <script src="js/form.js?v=20261213-r7"></script>
+
+</body>
+</html>
