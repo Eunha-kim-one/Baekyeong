@@ -363,18 +363,19 @@ function drawVertical(
 // 9. 전체 러닝폼 렌더링
 // ==========================================
 
-// 세로 열에 "가로 묶음"을 위에서 아래로 쌓는다. (숫자·단위는 한 덩어리로)
-function drawVerticalTokens(tokens, x, centerY, size, font = FONT) {
+// 세로 열에 "가로 묶음"을 위에서 아래로 쌓는다. 묶음마다 글꼴을 따로 지정한다.
+// tokens: [[글자, 글꼴], ...]
+function drawVerticalTokens(tokens, x, centerY, size) {
     const spacing = 0.84;
     const totalHeight = size + (tokens.length - 1) * size * spacing;
     const startY = centerY - totalHeight / 2 + size / 2;
 
-    ctx.font = `${size}px ${font}`;
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
 
-    tokens.forEach((token, index) => {
-        ctx.fillText(token, x, startY + index * size * spacing);
+    tokens.forEach(([text, font], index) => {
+        ctx.font = `${size}px ${font}`;
+        ctx.fillText(text, x, startY + index * size * spacing);
     });
 }
 
@@ -490,14 +491,14 @@ function renderFrame() {
     const heightText = heightValue > 0 ? `${heightValue}cm` : "—";
     const ageText = ageValue > 0 ? String(ageValue) : "—";
 
-    drawVerticalTokens(
-        [gender, "·", heightText],
-        1300, infoCenterY, 39, HANJA_FONT
-    );
-    drawVerticalTokens(
-        [ageText, "세"],
-        1400, infoCenterY, 39, HANJA_FONT
-    );
+    // 성별·신장·나이를 한 열에 쌓는다. 숫자는 가비아청연체.
+    drawVerticalTokens([
+        [gender, HANJA_FONT],
+        ["·", HANJA_FONT],
+        [heightText, FONT],
+        ["·", HANJA_FONT],
+        [`${ageText} 세`, FONT]
+    ], 1300, infoCenterY, 39);
 
     // 한마디만 가로쓰기, 이름 아래 전용 영역에 배치.
     drawQuote(quoteInput?.value || "");
