@@ -16,6 +16,7 @@ const nameInput = document.getElementById("character-name");
 const hanjaInput = document.getElementById("hanja-name");
 const genderInput = document.getElementById("gender");
 const heightInput = document.getElementById("height");
+const ageInput = document.getElementById("age");
 
 const saveButton = document.getElementById("save-image");
 const statusText = document.getElementById("running-status");
@@ -362,25 +363,19 @@ function drawVertical(
 // 9. 전체 러닝폼 렌더링
 // ==========================================
 
-// 신장을 주척(1척 = 21.04cm) 기준으로 환산.
-function toHanjaNumber(n) {
-    const digits = "零一二三四五六七八九";
-    if (n < 10) return digits[n];
-    if (n < 100) {
-        return (n >= 20 ? digits[Math.floor(n / 10)] : "")
-            + "十" + (n % 10 ? digits[n % 10] : "");
-    }
-    return String(n).split("").map(d => digits[Number(d)]).join("");
-}
+// 세로 열에 "가로 묶음"을 위에서 아래로 쌓는다. (숫자·단위는 한 덩어리로)
+function drawVerticalTokens(tokens, x, centerY, size, font = FONT) {
+    const spacing = 0.84;
+    const totalHeight = size + (tokens.length - 1) * size * spacing;
+    const startY = centerY - totalHeight / 2 + size / 2;
 
-function convertHeight(cm) {
-    if (!Number.isFinite(cm) || cm <= 0) return "〇尺";
-    const totalChon = Math.round(cm / 21.04 * 10);
-    if (!Number.isSafeInteger(totalChon)) return "〇尺";
-    const cheok = Math.floor(totalChon / 10);
-    const chon = totalChon % 10;
-    return toHanjaNumber(cheok) + "尺"
-        + (chon ? toHanjaNumber(chon) + "寸" : "");
+    ctx.font = `${size}px ${font}`;
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+
+    tokens.forEach((token, index) => {
+        ctx.fillText(token, x, startY + index * size * spacing);
+    });
 }
 
 function render() {
@@ -490,10 +485,18 @@ function renderFrame() {
     );
 
     const gender = genderInput.value || "男·女";
-    const height = convertHeight(Number(heightInput.value));
-    drawVertical(
-        `${gender}·${height}`,
-        1300, infoCenterY, 39, 260, HANJA_FONT
+    const heightValue = Number(heightInput.value);
+    const ageValue = Number(ageInput.value);
+    const heightText = heightValue > 0 ? `${heightValue}cm` : "—";
+    const ageText = ageValue > 0 ? String(ageValue) : "—";
+
+    drawVerticalTokens(
+        [gender, "·", heightText],
+        1300, infoCenterY, 39, HANJA_FONT
+    );
+    drawVerticalTokens(
+        [ageText, "세"],
+        1400, infoCenterY, 39, HANJA_FONT
     );
 
     // 한마디만 가로쓰기, 이름 아래 전용 영역에 배치.
@@ -568,7 +571,8 @@ function updateStatus() {
         nameInput.value.trim() &&
         hanjaInput.value.trim() &&
         genderInput.value &&
-        Number(heightInput.value) > 0;
+        Number(heightInput.value) > 0 &&
+        Number(ageInput.value) > 0;
 
     saveButton.disabled = !(
         portrait &&
@@ -755,7 +759,8 @@ deletePortrait.addEventListener("click", () => {
     nameInput,
     hanjaInput,
     genderInput,
-    heightInput
+    heightInput,
+    ageInput
 
 ].forEach(input => {
 
