@@ -2008,3 +2008,45 @@
         transition: none;
     }
 }
+
+/* =================================
+   디스코드 버튼 공통 크기 및 배치
+================================= */
+
+.discord-guide .discord-link {
+
+    box-sizing: border-box;
+
+    width: 240px;
+    max-width: 100%;
+
+    min-height: 52px;
+
+    padding: 10px 12px;
+
+    gap: 12px;
+}
+
+#discord-install {
+
+    width: 100%;
+
+    text-align: center;
+}
+
+#discord-install[hidden] {
+
+    display: none !important;
+}
+
+#discord-store-link {
+
+    margin-top: 0;
+}
+
+/* 설치 버튼에도 화살표 표시 */
+
+#discord-store-link::after {
+
+    content: "›";
+}

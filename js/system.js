@@ -172,3 +172,63 @@
     requestUpdate();
 
 })();
+
+// 모바일 운영체제에 따른 디스코드 설치 버튼
+
+function setupDiscordInstall() {
+
+    const installBox =
+        document.getElementById("discord-install");
+
+    const storeLink =
+        document.getElementById("discord-store-link");
+
+    if (!installBox || !storeLink) return;
+
+    const ua = navigator.userAgent;
+
+    // 안드로이드 기기 판별
+    const isAndroid = /Android/i.test(ua);
+
+    // 아이폰 및 아이패드 판별
+    const isIOS =
+        /iPhone|iPad|iPod/i.test(ua)
+        || (
+            /Macintosh/i.test(ua)
+            && navigator.maxTouchPoints > 1
+        );
+
+    if (isAndroid) {
+
+        storeLink.href =
+            "https://play.google.com/store/apps/details?id=com.discord";
+
+        storeLink.textContent = "Google Play에서 설치하기";
+
+        installBox.hidden = false;
+
+    } else if (isIOS) {
+
+        storeLink.href =
+            "https://apps.apple.com/kr/app/discord/id985746746";
+
+        storeLink.textContent = "App Store에서 설치하기";
+
+        installBox.hidden = false;
+
+    } else {
+
+        installBox.hidden = true;
+
+    }
+}
+
+// HTML 로딩 완료 후 실행
+if (document.readyState === "loading") {
+    document.addEventListener(
+        "DOMContentLoaded",
+        setupDiscordInstall
+    );
+} else {
+    setupDiscordInstall();
+}
